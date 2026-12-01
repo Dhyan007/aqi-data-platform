@@ -1,27 +1,26 @@
 
-import os
+import logging
 
 import requests
-from dotenv import load_dotenv
 
-load_dotenv()
+from config.config import load_settings
 
-API_KEY = os.getenv("OPENAQ_API_KEY")
 
-BASE_URL = "https://api.openaq.org/v3"
+logger = logging.getLogger(__name__)
+
+
+def _get_headers():
+    settings = load_settings()
+
+    return {
+        "X-API-Key": settings.openaq_api_key,
+    }
 
 
 def get_locations():
-    if not API_KEY:
-        raise ValueError(
-            "OPENAQ_API_KEY is missing. Check your .env file."
-        )
+    settings = load_settings()
 
-    url = f"{BASE_URL}/locations"
-
-    headers = {
-        "X-API-Key": API_KEY
-    }
+    url = f"{settings.openaq_base_url}/locations"
 
     params = {
         "iso": "IN",
@@ -29,53 +28,74 @@ def get_locations():
         "page": 1,
     }
 
-    response = requests.get(
-        url,
-        headers=headers,
-        params=params,
-        timeout=30,
-    )
+    try:
+        response = requests.get(
+            url,
+            headers=_get_headers(),
+            params=params,
+            timeout=30,
+        )
+        response.raise_for_status()
 
-    response.raise_for_status()
+        data = response.json()
 
-    return response.json()
+        logger.info(
+            "Fetched %d locations from OpenAQ",
+            len(data.get("results", [])),
+        )
 
+        return data
 
+    except requests.RequestException:
+        logger.exception("Failed to fetch OpenAQ locations")
+        raise
 
 
 def get_sensors(location_id):
-    url = f"{BASE_URL}/locations/{location_id}/sensors"
+    settings = load_settings()
 
-    headers = {
-        "X-API-Key": API_KEY
-    }
+    url = f"{settings.openaq_base_url}/locations/{location_id}/sensors"
 
     params = {
         "limit": 100,
         "page": 1,
     }
 
-    response = requests.get(
-        url,
-        headers=headers,
-        params=params,
-        timeout=30,
-    )
+    try:
+        response = requests.get(
+            url,
+            headers=_get_headers(),
+            params=params,
+            timeout=30,
+        )
+        response.raise_for_status()
 
-    response.raise_for_status()
+        data = response.json()
 
-    return response.json()
+        logger.info(
+            "Fetched %d sensors for location %s",
+            len(data.get("results", [])),
+            location_id,
+        )
+
+        return data
+
+    except requests.RequestException:
+        logger.exception(
+            "Failed to fetch sensors for location %s",
+            location_id,
+        )
+        raise
+
 
 def get_hourly_measurements(
     sensor_id,
     datetime_from,
     datetime_to,
 ):
-    url = f"{BASE_URL}/sensors/{sensor_id}/hours"
+    settings = load_settings()
 
-    headers = {
-        "X-API-Key": API_KEY
-    }
+    url = f"{settings.openaq_base_url}/sensors/{sensor_id}/hours"
 
     params = {
         "datetime_from": datetime_from,
@@ -84,43 +104,48 @@ def get_hourly_measurements(
         "page": 1,
     }
 
-    response = requests.get(
-        url,
-        headers=headers,
-        params=params,
-        timeout=30,
-    )
+    try:
+        response = requests.get(
+            url,
+            headers=_get_headers(),
+            params=params,
+            timeout=30,
+        )
+        response.raise_for_status()
 
-    response.raise_for_status()
+        data = response.json()
 
-    return response.json()
+        logger.info(
+            "Fetched %d hourly measurements for sensor %s",
+            len(data.get("results", [])),
+            sensor_id,
+        )
 
+        return data
+
+    except requests.RequestException:
+        logger.exception(
+            "Failed to fetch hourly measurements for sensor %s",
+            sensor_id,
+        )
+        raise
 
 
 if __name__ == "__main__":
+    from config.logging import setup_logging
+
+    settings = load_settings()
+    setup_logging(settings.log_level)
+
     sensor_id = 30
 
-    data = get_hourly_measurements(
+    measurements = get_hourly_measurements(
         sensor_id=sensor_id,
         datetime_from="2026-10-01T00:00:00Z",
         datetime_to="2026-10-04T00:00:00Z",
     )
 
-    meta = data.get("meta", {})
-    measurements = data.get("results", [])
-
-    print("Hourly data request successful!")
-    print("Sensor ID:", sensor_id)
-    print("Records found:", meta.get("found"))
-
-    print("\nFirst 5 measurements:\n")
-
-    for item in measurements[:5]:
-        period = item.get("period", {})
-
-        print(
-            "Value:", item.get("value"),
-            "| From:", period.get("datetimeFrom", {}).get("utc"),
-            "| To:", period.get("datetimeTo", {}).get("utc"),
-        )
-
+    logger.info(
+        "Received %d measurements",
+        len(measurements.get("results", [])),
+    )
