@@ -1,5 +1,6 @@
 
 import logging
+import time
 
 import requests
 
@@ -7,6 +8,10 @@ from config.config import load_settings
 
 
 logger = logging.getLogger(__name__)
+
+PAGE_SIZE = 100
+REQUEST_TIMEOUT = 30
+PAGE_DELAY = 0.2
 
 
 def _get_headers():
@@ -17,75 +22,99 @@ def _get_headers():
     }
 
 
-def get_locations():
+def _get_all_pages(endpoint, params=None):
+    """
+    Fetch all pages from an OpenAQ v3 endpoint.
+
+    Stops when:
+    - The API returns no results.
+    - The API returns fewer results than the requested page size.
+    """
+
     settings = load_settings()
 
-    url = f"{settings.openaq_base_url}/locations"
+    url = f"{settings.openaq_base_url.rstrip('/')}/{endpoint.lstrip('/')}"
 
-    params = {
-        "iso": "IN",
-        "limit": 100,
-        "page": 1,
-    }
+    request_params = dict(params or {})
+    request_params["limit"] = PAGE_SIZE
 
-    try:
-        response = requests.get(
-            url,
-            headers=_get_headers(),
-            params=params,
-            timeout=30,
-        )
-        response.raise_for_status()
+    all_results = []
+    page = 1
 
-        data = response.json()
+    while True:
+        request_params["page"] = page
+
+        try:
+            response = requests.get(
+                url,
+                headers=_get_headers(),
+                params=request_params,
+                timeout=REQUEST_TIMEOUT,
+            )
+
+            response.raise_for_status()
+            data = response.json()
+
+        except requests.RequestException:
+            logger.exception(
+                "OpenAQ request failed: endpoint=%s page=%d",
+                endpoint,
+                page,
+            )
+            raise
+
+        except ValueError:
+            logger.exception(
+                "Invalid JSON response from OpenAQ: endpoint=%s page=%d",
+                endpoint,
+                page,
+            )
+            raise
+
+        results = data.get("results", [])
+
+        if not results:
+            break
+
+        all_results.extend(results)
 
         logger.info(
-            "Fetched %d locations from OpenAQ",
-            len(data.get("results", [])),
+            "Fetched page %d from %s: %d records",
+            page,
+            endpoint,
+            len(results),
         )
 
-        return data
+        if len(results) < PAGE_SIZE:
+            break
 
-    except requests.RequestException:
-        logger.exception("Failed to fetch OpenAQ locations")
-        raise
+        page += 1
+        time.sleep(PAGE_DELAY)
+
+    logger.info(
+        "Completed pagination for %s: %d total records",
+        endpoint,
+        len(all_results),
+    )
+
+    return {
+        "results": all_results
+    }
+
+
+def get_locations():
+    return _get_all_pages(
+        endpoint="locations",
+        params={
+            "iso": "IN",
+        },
+    )
 
 
 def get_sensors(location_id):
-    settings = load_settings()
-
-    url = f"{settings.openaq_base_url}/locations/{location_id}/sensors"
-
-    params = {
-        "limit": 100,
-        "page": 1,
-    }
-
-    try:
-        response = requests.get(
-            url,
-            headers=_get_headers(),
-            params=params,
-            timeout=30,
-        )
-        response.raise_for_status()
-
-        data = response.json()
-
-        logger.info(
-            "Fetched %d sensors for location %s",
-            len(data.get("results", [])),
-            location_id,
-        )
-
-        return data
-
-    except requests.RequestException:
-        logger.exception(
-            "Failed to fetch sensors for location %s",
-            location_id,
-        )
-        raise
+    return _get_all_pages(
+        endpoint=f"locations/{location_id}/sensors",
+    )
 
 
 def get_hourly_measurements(
@@ -93,42 +122,13 @@ def get_hourly_measurements(
     datetime_from,
     datetime_to,
 ):
-    settings = load_settings()
-
-    url = f"{settings.openaq_base_url}/sensors/{sensor_id}/hours"
-
-    params = {
-        "datetime_from": datetime_from,
-        "datetime_to": datetime_to,
-        "limit": 100,
-        "page": 1,
-    }
-
-    try:
-        response = requests.get(
-            url,
-            headers=_get_headers(),
-            params=params,
-            timeout=30,
-        )
-        response.raise_for_status()
-
-        data = response.json()
-
-        logger.info(
-            "Fetched %d hourly measurements for sensor %s",
-            len(data.get("results", [])),
-            sensor_id,
-        )
-
-        return data
-
-    except requests.RequestException:
-        logger.exception(
-            "Failed to fetch hourly measurements for sensor %s",
-            sensor_id,
-        )
-        raise
+    return _get_all_pages(
+        endpoint=f"sensors/{sensor_id}/hours",
+        params={
+            "datetime_from": datetime_from,
+            "datetime_to": datetime_to,
+        },
+    )
 
 
 if __name__ == "__main__":
@@ -147,5 +147,5 @@ if __name__ == "__main__":
 
     logger.info(
         "Received %d measurements",
-        len(measurements.get("results", [])),
+        len(measurements["results"]),
     )

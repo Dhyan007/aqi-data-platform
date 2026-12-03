@@ -1,0 +1,128 @@
+from pathlib import Path
+import zipfile
+
+out = Path("/mnt/data/aqi_station_config")
+(out / "config").mkdir(parents=True, exist_ok=True)
+
+yaml_text = """# Curated PM2.5 monitoring stations discovered from OpenAQ.
+# Historical coverage was prioritized; sensor IDs are OpenAQ sensor IDs.
+# Last verified against station-discovery output: 2026-12-03.
+stations:
+  - station_id: 8039
+    name: Mumbai
+    city: Mumbai
+    latitude: 19.07283
+    longitude: 72.88261
+    pm25_sensor_id: 23320
+
+  - station_id: 8118
+    name: New Delhi
+    city: Delhi
+    latitude: 28.63576
+    longitude: 77.22445
+    pm25_sensor_id: 23534
+
+  - station_id: 50
+    name: Punjabi Bagh, Delhi - DPCC
+    city: Delhi
+    latitude: 28.674045
+    longitude: 77.131023
+    pm25_sensor_id: 12234796
+
+  - station_id: 6938
+    name: Vivek Vihar, Delhi - DPCC
+    city: Delhi
+    latitude: 28.672342
+    longitude: 77.31526
+    pm25_sensor_id: 12235133
+
+  - station_id: 5630
+    name: Shadipur, Delhi - CPCB
+    city: Delhi
+    latitude: 28.6514781
+    longitude: 77.1473105
+    pm25_sensor_id: 12234726
+
+  - station_id: 5655
+    name: Velachery Res. Area, Chennai - CPCB
+    city: Chennai
+    latitude: 13.0052189
+    longitude: 80.2398125
+    pm25_sensor_id: 12235531
+
+  - station_id: 8558
+    name: Chennai
+    city: Chennai
+    latitude: 13.08784
+    longitude: 80.278475
+    pm25_sensor_id: 5077812
+
+  - station_id: 407
+    name: Zoo Park, Hyderabad - TSPCB
+    city: Hyderabad
+    latitude: 17.349694
+    longitude: 78.451437
+    pm25_sensor_id: 714
+
+  - station_id: 5647
+    name: Sanathnagar, Hyderabad - TSPCB
+    city: Hyderabad
+    latitude: 17.4559458
+    longitude: 78.4332152
+    pm25_sensor_id: 15065
+
+  - station_id: 5624
+    name: IDA Pashamylaram, Hyderabad - TSPCB
+    city: Hyderabad
+    latitude: 17.5316895
+    longitude: 78.218939
+    pm25_sensor_id: 12235505
+
+  - station_id: 5615
+    name: Sidhu Kanhu Indoor Stadium, Durgapur - WBPCB
+    city: Durgapur
+    latitude: 23.5404352
+    longitude: 87.2892225
+    pm25_sensor_id: 12235592
+
+  - station_id: 3409509
+    name: SVSPA Campus, Barrackpore - WBPCB
+    city: Barrackpore
+    latitude: 22.7605581
+    longitude: 88.3617589
+    pm25_sensor_id: 12238558
+
+  - station_id: 10909
+    name: Vijay Nagar, Ramanagara - KSPCB
+    city: Ramanagara
+    latitude: 12.733409
+    longitude: 77.298051
+    pm25_sensor_id: 12236066
+
+  - station_id: 11582
+    name: Stuart Hill, Madikeri - KSPCB
+    city: Madikeri
+    latitude: 12.415911
+    longitude: 75.73505
+    pm25_sensor_id: 12236352
+
+  - station_id: 10913
+    name: T T Nagar, Bhopal - MPPCB
+    city: Bhopal
+    latitude: 23.233584
+    longitude: 77.400574
+    pm25_sensor_id: 12236021
+"""
+
+(out / "config" / "stations.yaml").write_text(yaml_text, encoding="utf-8")
+(out / "requirements-addition.txt").write_text("PyYAML\n", encoding="utf-8")
+
+zip_path = Path("/mnt/data/aqi-station-config.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(out / "config" / "stations.yaml", "config/stations.yaml")
+    z.write(out / "requirements-addition.txt", "requirements-addition.txt")
+
+print(f"Created: {out / 'config' / 'stations.yaml'}")
+print(f"Created: {out / 'requirements-addition.txt'}")
+print(f"Packaged: {zip_path}")
+
