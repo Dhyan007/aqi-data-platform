@@ -1,0 +1,227 @@
+{
+  "8039:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Mumbai",
+    "sensor_id": 23320,
+    "records": 148,
+    "file": "data/raw/openaq/8039_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:12.461050+05:30"
+  },
+  "8039:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Mumbai",
+    "records": 168,
+    "file": "data/raw/open_meteo/8039_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:13.427695+05:30"
+  },
+  "8118:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "New Delhi",
+    "sensor_id": 23534,
+    "records": 160,
+    "file": "data/raw/openaq/8118_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:16.516152+05:30"
+  },
+  "8118:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "New Delhi",
+    "records": 168,
+    "file": "data/raw/open_meteo/8118_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:17.521940+05:30"
+  },
+  "50:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Punjabi Bagh, Delhi - DPCC",
+    "sensor_id": 12234796,
+    "records": 149,
+    "file": "data/raw/openaq/50_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:19.101770+05:30"
+  },
+  "50:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Punjabi Bagh, Delhi - DPCC",
+    "records": 168,
+    "file": "data/raw/open_meteo/50_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:19.964915+05:30"
+  },
+  "6938:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Vivek Vihar, Delhi - DPCC",
+    "sensor_id": 12235133,
+    "records": 144,
+    "file": "data/raw/openaq/6938_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:22.792349+05:30"
+  },
+  "6938:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Vivek Vihar, Delhi - DPCC",
+    "records": 168,
+    "file": "data/raw/open_meteo/6938_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:23.860305+05:30"
+  },
+  "5630:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Shadipur, Delhi - CPCB",
+    "sensor_id": 12234726,
+    "records": 134,
+    "file": "data/raw/openaq/5630_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:25.925981+05:30"
+  },
+  "5630:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Shadipur, Delhi - CPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/5630_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:26.814530+05:30"
+  },
+  "5655:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Velachery Res. Area, Chennai - CPCB",
+    "sensor_id": 12235531,
+    "records": 101,
+    "file": "data/raw/openaq/5655_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:29.335797+05:30"
+  },
+  "5655:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Velachery Res. Area, Chennai - CPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/5655_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:30.325924+05:30"
+  },
+  "8558:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Chennai",
+    "sensor_id": 5077812,
+    "records": 0,
+    "file": "data/raw/openaq/8558_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:30.830371+05:30"
+  },
+  "8558:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Chennai",
+    "records": 168,
+    "file": "data/raw/open_meteo/8558_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:31.814311+05:30"
+  },
+  "407:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Zoo Park, Hyderabad - TSPCB",
+    "sensor_id": 714,
+    "records": 0,
+    "file": "data/raw/openaq/407_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:32.217585+05:30"
+  },
+  "407:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Zoo Park, Hyderabad - TSPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/407_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:33.293720+05:30"
+  },
+  "5647:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Sanathnagar, Hyderabad - TSPCB",
+    "sensor_id": 15065,
+    "records": 0,
+    "file": "data/raw/openaq/5647_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:34.312772+05:30"
+  },
+  "5647:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Sanathnagar, Hyderabad - TSPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/5647_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:35.441647+05:30"
+  },
+  "5624:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "IDA Pashamylaram, Hyderabad - TSPCB",
+    "sensor_id": 12235505,
+    "records": 141,
+    "file": "data/raw/openaq/5624_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:38.259570+05:30"
+  },
+  "5624:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "IDA Pashamylaram, Hyderabad - TSPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/5624_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:39.566813+05:30"
+  },
+  "5615:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Sidhu Kanhu Indoor Stadium, Durgapur - WBPCB",
+    "sensor_id": 12235592,
+    "records": 142,
+    "file": "data/raw/openaq/5615_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:44.446735+05:30"
+  },
+  "5615:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Sidhu Kanhu Indoor Stadium, Durgapur - WBPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/5615_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:45.483604+05:30"
+  },
+  "3409509:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "SVSPA Campus, Barrackpore - WBPCB",
+    "sensor_id": 12238558,
+    "records": 149,
+    "file": "data/raw/openaq/3409509_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:51.365095+05:30"
+  },
+  "3409509:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "SVSPA Campus, Barrackpore - WBPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/3409509_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:53.341927+05:30"
+  },
+  "10909:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Vijay Nagar, Ramanagara - KSPCB",
+    "sensor_id": 12236066,
+    "records": 142,
+    "file": "data/raw/openaq/10909_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:42:59.793501+05:30"
+  },
+  "10909:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Vijay Nagar, Ramanagara - KSPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/10909_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:43:00.864149+05:30"
+  },
+  "11582:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Stuart Hill, Madikeri - KSPCB",
+    "sensor_id": 12236352,
+    "records": 149,
+    "file": "data/raw/openaq/11582_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:43:04.841686+05:30"
+  },
+  "11582:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "Stuart Hill, Madikeri - KSPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/11582_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:43:05.748905+05:30"
+  },
+  "10913:openaq:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "T T Nagar, Bhopal - MPPCB",
+    "sensor_id": 12236021,
+    "records": 149,
+    "file": "data/raw/openaq/10913_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:43:07.925555+05:30"
+  },
+  "10913:open_meteo:2026-11-01:2026-11-07": {
+    "status": "completed",
+    "station_name": "T T Nagar, Bhopal - MPPCB",
+    "records": 168,
+    "file": "data/raw/open_meteo/10913_2026-11-01_2026-11-07.json",
+    "completed_at": "2026-12-08T22:43:08.780268+05:30"
+  }
+}

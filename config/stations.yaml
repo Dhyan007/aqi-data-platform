@@ -1,12 +1,4 @@
-from pathlib import Path
-import zipfile
 
-out = Path("/mnt/data/aqi_station_config")
-(out / "config").mkdir(parents=True, exist_ok=True)
-
-yaml_text = """# Curated PM2.5 monitoring stations discovered from OpenAQ.
-# Historical coverage was prioritized; sensor IDs are OpenAQ sensor IDs.
-# Last verified against station-discovery output: 2026-12-03.
 stations:
   - station_id: 8039
     name: Mumbai
@@ -112,17 +104,6 @@ stations:
     latitude: 23.233584
     longitude: 77.400574
     pm25_sensor_id: 12236021
-"""
 
-(out / "config" / "stations.yaml").write_text(yaml_text, encoding="utf-8")
-(out / "requirements-addition.txt").write_text("PyYAML\n", encoding="utf-8")
 
-zip_path = Path("/mnt/data/aqi-station-config.zip")
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    z.write(out / "config" / "stations.yaml", "config/stations.yaml")
-    z.write(out / "requirements-addition.txt", "requirements-addition.txt")
-
-print(f"Created: {out / 'config' / 'stations.yaml'}")
-print(f"Created: {out / 'requirements-addition.txt'}")
-print(f"Packaged: {zip_path}")
 
