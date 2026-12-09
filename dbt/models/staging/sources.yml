@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: aqi_silver
+    schema: public
+    tables:
+      - name: silver_air_quality_measurements
+      - name: silver_weather_observations
+      - name: locations

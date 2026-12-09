@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: gold_station_hourly_pm25
+    description: "Hourly PM2.5 statistics for each monitoring station."
+    columns:
+      - name: station_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('gold_station_metadata')
+                field: station_id
+
+      - name: hour
+        data_tests:
+          - not_null
+
+      - name: pm25_mean
+        data_tests:
+          - not_null
+
+  - name: gold_station_hourly_weather
+    description: "Hourly weather observations for each station."
+    columns:
+      - name: station_id
+        data_tests:
+          - not_null
+
+      - name: hour
+        data_tests:
+          - not_null
+
+  - name: gold_station_hourly_environment
+    description: "Combined hourly PM2.5 and weather data."
+
+  - name: gold_station_metadata
+    description: "Metadata for air quality monitoring stations."
+    columns:
+      - name: station_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: gold_station_coverage
+    description: "Daily PM2.5 observation coverage per station."
+    columns:
+      - name: station_id
+        data_tests:
+          - not_null
+
+      - name: date
+        data_tests:
+          - not_null
