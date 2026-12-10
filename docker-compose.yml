@@ -1,4 +1,5 @@
 
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -21,6 +22,28 @@ services:
       timeout: 5s
       retries: 5
 
+
+  airflow:
+    image: apache/airflow:2.10.4-python3.11
+    container_name: aqi-airflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      PYTHONPATH: /opt/airflow/project
+      _PIP_ADDITIONAL_REQUIREMENTS: "psycopg[binary] python-dotenv PyYAML requests pandas pyarrow dbt-postgres"
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/opt/airflow/project
+      - ./orchestration/dags:/opt/airflow/dags
+    command: standalone
 volumes:
   postgres_data:
-
