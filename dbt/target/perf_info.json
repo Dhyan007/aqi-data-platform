@@ -1,0 +1,56 @@
+{
+    "path_count": 141,
+    "parsed_path_count": 141,
+    "static_analysis_path_count": 5,
+    "static_analysis_parsed_path_count": 5,
+    "is_partial_parse_enabled": true,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 0.024803083040751517,
+    "load_macros_elapsed": 0.2577322500292212,
+    "parse_project_elapsed": 0.27544504101388156,
+    "patch_sources_elapsed": 0.009207208058796823,
+    "process_manifest_elapsed": 0.012975124991498888,
+    "load_all_elapsed": 0.6141239579301327,
+    "projects": [
+        {
+            "project_name": "aqi_data_platform",
+            "elapsed": 0.27167720813304186,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 0.123400375014171,
+                    "parsed_path_count": 5
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.04368654196150601,
+                    "parsed_path_count": 2
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.10260904103051871,
+                    "parsed_path_count": 2
+                }
+            ],
+            "parsed_path_count": 9
+        },
+        {
+            "project_name": "dbt_postgres",
+            "elapsed": 0.0018157489830628037,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.0019041670020669699,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00012870808131992817,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        }
+    ]
+}

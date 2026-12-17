@@ -1,0 +1,23 @@
+artifact_path: /Users/dhyan/aqi-data-platform/mlruns/1/models/m-1cd09805306a430083e8cd5435e4229d/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.5
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.2
+model_id: m-1cd09805306a430083e8cd5435e4229d
+model_size_bytes: 1874
+model_uuid: m-1cd09805306a430083e8cd5435e4229d
+prompts: null
+run_id: 6119b55be4a84293bc3fc6d71eb7bb5b
+utc_time_created: '2026-12-17 19:37:09.764755'

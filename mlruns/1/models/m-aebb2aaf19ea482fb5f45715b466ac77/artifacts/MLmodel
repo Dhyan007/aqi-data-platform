@@ -1,0 +1,27 @@
+artifact_path: /Users/dhyan/aqi-data-platform/mlruns/1/models/m-aebb2aaf19ea482fb5f45715b466ac77/artifacts
+flavors:
+  lightgbm:
+    code: null
+    data: model.skops
+    lgb_version: 4.7.0
+    model_class: lightgbm.sklearn.LGBMRegressor
+    serialization_format: skops
+    skops_trusted_types:
+    - lightgbm.sklearn.LGBMRegressor
+    - lightgbm.basic.Booster
+    - lightgbm.sklearn.LGBMClassifier
+    - collections.OrderedDict
+  python_function:
+    data: model.skops
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.lightgbm
+    python_version: 3.11.5
+mlflow_version: 3.18.2
+model_id: m-aebb2aaf19ea482fb5f45715b466ac77
+model_size_bytes: 1442799
+model_uuid: m-aebb2aaf19ea482fb5f45715b466ac77
+prompts: null
+run_id: c88b6b65eaad47bcb18b5a453056b253
+utc_time_created: '2026-12-17 19:37:12.844495'
