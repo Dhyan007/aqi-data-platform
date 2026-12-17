@@ -1,7 +1,7 @@
 
-import os
 import psycopg
 from dotenv import load_dotenv
+
 from config.config import load_settings
 
 settings = load_settings()
@@ -20,14 +20,13 @@ def get_connection():
 
 if __name__ == "__main__":
 
-    with get_connection() as conn:
-        with conn.cursor() as cur:
+    with get_connection() as conn, conn.cursor() as cur:
 
-            cur.execute(
-                "SELECT current_database(), current_user;"
-            )
+        cur.execute(
+            "SELECT current_database(), current_user;"
+        )
 
-            result = cur.fetchone()
+        result = cur.fetchone()
 
-            print("Database:", result[0])
-            print("User:", result[1])
+        print("Database:", result[0])
+        print("User:", result[1])

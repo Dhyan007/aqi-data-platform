@@ -8,7 +8,6 @@ import pandas as pd
 
 from ingestion.database import get_connection
 
-
 # --------------------------------------------------
 # Configuration
 # --------------------------------------------------
@@ -61,15 +60,14 @@ def load_gold_data() -> pd.DataFrame:
         ORDER BY station_id, hour;
     """
 
-    with get_connection() as conn:
-        with conn.cursor() as cursor:
-            cursor.execute(query)
+    with get_connection() as conn, conn.cursor() as cursor:
+        cursor.execute(query)
 
-            rows = cursor.fetchall()
-            columns = [
-                description.name
-                for description in cursor.description
-            ]
+        rows = cursor.fetchall()
+        columns = [
+            description.name
+            for description in cursor.description
+        ]
 
     if not rows:
         raise ValueError(

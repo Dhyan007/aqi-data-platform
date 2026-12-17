@@ -1,15 +1,16 @@
 
-import pandas as pd
-import streamlit as st
 import sys
 from pathlib import Path
+
+import pandas as pd
+import streamlit as st
 import yaml
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 from ingestion.database import get_connection
-
 
 st.set_page_config(
     page_title="AQI Data Platform",
@@ -162,7 +163,7 @@ def get_pipeline_batches():
 # Load station choices
 try:
     stations = get_stations()
-except Exception as exc:
+except Exception as exc:# noqa: BLE001 
     st.error(f"Could not load stations: {exc}")
     st.stop()
 
@@ -241,7 +242,7 @@ with tab1:
             )
             st.dataframe(coverage, use_container_width=True)
 
-    except Exception as exc:
+    except Exception as exc:# noqa: BLE001 
         st.error(f"AQI Analytics error: {exc}")
 
 
@@ -292,7 +293,7 @@ with tab2:
             st.line_chart(chart)
             st.dataframe(forecasts, use_container_width=True)
 
-    except Exception as exc:
+    except Exception as exc:# noqa: BLE001 
         st.error(f"Forecast tab error: {exc}")
 
 
@@ -336,7 +337,7 @@ with tab3:
             )
             st.dataframe(performance, use_container_width=True)
 
-    except Exception as exc:
+    except Exception as exc:# noqa: BLE001 
         st.error(f"Performance tab error: {exc}")
 
 
@@ -395,7 +396,7 @@ with tab4:
                     "table above for its available fields."
                 )
 
-    except Exception as exc:
+    except Exception as exc:# noqa: BLE001 
         st.error(f"Pipeline Health error: {exc}")
 
 

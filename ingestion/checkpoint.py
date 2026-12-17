@@ -15,7 +15,7 @@ def load_checkpoint(path):
         data = json.load(file)
 
     if not isinstance(data, dict):
-        raise ValueError(f"Invalid checkpoint format: {checkpoint_path}")
+        raise TypeError(f"Invalid checkpoint format: {checkpoint_path}")
 
     return data
 

@@ -1,7 +1,11 @@
 certifi==2026.10.23
 charset-normalizer==3.5.2
+dbt-postgres
+fastapi
 idna==3.20
 iniconfig==2.3.1
+lightgbm
+mlflow
 numpy==2.4.6
 packaging==26.3
 pandas==3.1.1
@@ -15,7 +19,8 @@ python-dotenv==1.2.4
 PyYAML
 requests==2.34.2
 ruff==0.17.5
+scikit-learn
+streamlit
 tzdata==2026.6
 urllib3==2.8.0
-pandas
-pyarrow
+uvicorn

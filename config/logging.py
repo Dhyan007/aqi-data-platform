@@ -15,7 +15,7 @@ def setup_logging(level: str = "INFO") -> None:
     log_level = getattr(logging, level.upper(), None)
 
     if not isinstance(log_level, int):
-        raise ValueError(f"Invalid logging level: {level}")
+        raise TypeError(f"Invalid logging level: {level}")
 
     root_logger.setLevel(log_level)
 

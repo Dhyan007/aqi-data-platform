@@ -1,13 +1,12 @@
+import logging
 from pathlib import Path
 
+import mlflow
+import mlflow.lightgbm
+import mlflow.sklearn
 import numpy as np
 import pandas as pd
-import mlflow
-import mlflow.sklearn
-import mlflow.lightgbm
-import logging
 from lightgbm import LGBMRegressor
-
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error
@@ -15,7 +14,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from config.logging import setup_logging
-
 
 logger = logging.getLogger(__name__)
 

@@ -2,21 +2,20 @@
 import argparse
 import json
 import logging
-from datetime import datetime, time
+from datetime import datetime
 from pathlib import Path
 
 import yaml
 
-from ingestion.checkpoint import (
-    load_checkpoint,
-    save_checkpoint,
-    is_completed,
-    mark_completed,
-)
-from ingestion.openaq_client import get_hourly_measurements
-from ingestion.open_meteo_client import get_historical_weather
 from config.logging import setup_logging
-
+from ingestion.checkpoint import (
+    is_completed,
+    load_checkpoint,
+    mark_completed,
+    save_checkpoint,
+)
+from ingestion.open_meteo_client import get_historical_weather
+from ingestion.openaq_client import get_hourly_measurements
 
 logger = logging.getLogger(__name__)
 

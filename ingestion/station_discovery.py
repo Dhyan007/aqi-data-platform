@@ -1,11 +1,10 @@
 import logging
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
+from config.logging import setup_logging
 from ingestion.database import get_connection
 from ingestion.openaq_client import get_sensors
-from config.logging import setup_logging
-
 
 logger = logging.getLogger(__name__)
 
@@ -16,7 +15,7 @@ REQUEST_DELAY = 0.2
 def get_active_stations():
     """Fetch active monitoring stations from PostgreSQL."""
 
-    cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS_LOOKBACK)
+    cutoff = datetime.now(UTC) - timedelta(days=DAYS_LOOKBACK)
 
     conn = get_connection()
 

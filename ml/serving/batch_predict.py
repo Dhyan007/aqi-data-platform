@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ingestion.database import get_connection
 from config.logging import setup_logging
+from ingestion.database import get_connection
 
 logger = logging.getLogger(__name__)
 
@@ -192,16 +192,15 @@ def save_forecasts(
             )
         )
 
-    with get_connection() as conn:
-        with conn.cursor() as cursor:
-            cursor.executemany(insert_query, records)
+    with get_connection() as conn, conn.cursor() as cursor:
+        cursor.executemany(insert_query, records)
 
 
 def main():
     setup_logging()
     logger.info("Starting batch PM2.5 forecasting")
 
-    model, metadata, model_version = load_production_model()
+    model, _metadata, model_version = load_production_model()
     logger.info("Loaded production model: %s", model_version)
 
     stations = get_eligible_stations()

@@ -306,13 +306,12 @@ def upsert_air_quality(df, batch_size=1000):
 
     records = dataframe_records(df, columns)
 
-    with get_connection() as conn:
-        with conn.cursor() as cursor:
-            for start in range(0, len(records), batch_size):
-                cursor.executemany(
-                    AIR_QUALITY_UPSERT,
-                    records[start:start + batch_size]
-                )
+    with get_connection() as conn, conn.cursor() as cursor:
+        for start in range(0, len(records), batch_size):
+            cursor.executemany(
+                AIR_QUALITY_UPSERT,
+                records[start:start + batch_size]
+            )
 
     logger.info("Upserted %d air quality rows.", len(records))
     return len(records)
@@ -337,13 +336,12 @@ def upsert_weather(df, batch_size=1000):
 
     records = dataframe_records(df, columns)
 
-    with get_connection() as conn:
-        with conn.cursor() as cursor:
-            for start in range(0, len(records), batch_size):
-                cursor.executemany(
-                    WEATHER_UPSERT,
-                    records[start:start + batch_size]
-                )
+    with get_connection() as conn, conn.cursor() as cursor:
+        for start in range(0, len(records), batch_size):
+            cursor.executemany(
+                WEATHER_UPSERT,
+                records[start:start + batch_size]
+            )
 
     logger.info("Upserted %d weather rows.", len(records))
     return len(records)

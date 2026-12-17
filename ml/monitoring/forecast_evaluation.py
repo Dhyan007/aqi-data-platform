@@ -1,8 +1,8 @@
 
 import logging
 
-from ingestion.database import get_connection
 from config.logging import setup_logging
+from ingestion.database import get_connection
 
 logger = logging.getLogger(__name__)
 

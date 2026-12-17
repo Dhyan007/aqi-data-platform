@@ -1,6 +1,6 @@
 
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import requests
 
@@ -149,7 +149,7 @@ if __name__ == "__main__":
     longitude = 80.2398125
 
     # Use dates sufficiently in the past for archive availability.
-    end_date = datetime.now(timezone.utc).date() - timedelta(days=8)
+    end_date = datetime.now(UTC).date() - timedelta(days=8)
     start_date = end_date - timedelta(days=2)
 
     logger.info("Running Open-Meteo historical weather smoke test")

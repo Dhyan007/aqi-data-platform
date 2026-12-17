@@ -1,17 +1,15 @@
 import json
 import logging
-import pickle
 import os
-
-from datetime import datetime, timezone
+import pickle
+from datetime import UTC, datetime
 from pathlib import Path
 
 import mlflow
-import mlflow.sklearn
 import mlflow.lightgbm
+import mlflow.sklearn
 
 from config.logging import setup_logging
-
 
 logger = logging.getLogger(__name__)
 
@@ -151,7 +149,7 @@ def promote_model(candidate):
         "baseline_mae": BASELINE_MAE,
         "baseline_rmse": BASELINE_RMSE,
         "feature_version": "v1",
-        "promoted_at": datetime.now(timezone.utc).isoformat(),
+        "promoted_at": datetime.now(UTC).isoformat(),
     }
 
     temporary_metadata_path = METADATA_PATH.with_suffix(".tmp")

@@ -1,5 +1,6 @@
-from pathlib import Path
 import logging
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import mean_absolute_error, mean_squared_error
@@ -122,7 +123,7 @@ def main():
     setup_logging()
 
     df = load_data()
-    train, validation, test = split_data(df)
+    _train, validation, test = split_data(df)
 
     logger.info("===== VALIDATION BASELINE =====")
     val_mae, val_rmse = evaluate_split(

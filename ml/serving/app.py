@@ -1,25 +1,21 @@
 import json
 import logging
 import pickle
-
 from contextlib import asynccontextmanager
 from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 from fastapi import FastAPI, HTTPException
 
 from config.logging import setup_logging
 from ingestion.database import get_connection
-
 from ml.serving.schemas import (
+    ForecastPoint,
     PredictRequest,
     PredictResponse,
-    ForecastPoint,
 )
-
 
 logger = logging.getLogger(__name__)
 
@@ -102,11 +98,10 @@ app = FastAPI(
 def execute_query(query, params=None):
     """Execute a PostgreSQL query and return dictionaries."""
 
-    with get_connection() as connection:
-        with connection.cursor() as cursor:
-            cursor.execute(query, params or ())
-            rows = cursor.fetchall()
-            columns = [description[0] for description in cursor.description]
+    with get_connection() as connection, connection.cursor() as cursor:
+        cursor.execute(query, params or ())
+        rows = cursor.fetchall()
+        columns = [description[0] for description in cursor.description]
 
     return [
         dict(zip(columns, row))

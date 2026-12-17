@@ -6,7 +6,6 @@ import requests
 
 from config.config import load_settings
 
-
 logger = logging.getLogger(__name__)
 
 PAGE_SIZE = 100

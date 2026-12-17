@@ -3,12 +3,12 @@ import logging
 
 from config.config import load_settings
 from config.logging import setup_logging
-from ingestion.openaq_client import get_locations
 from ingestion.database import get_connection
-
+from ingestion.openaq_client import get_locations
 
 logger = logging.getLogger(__name__)
 from datetime import datetime
+
 
 def parse_datetime(value):
     if value is None:
@@ -20,7 +20,7 @@ def parse_datetime(value):
     if value is None:
         return None
 
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return datetime.fromisoformat(value)
 def load_locations():
     response = get_locations()
     locations = response.get("results", [])

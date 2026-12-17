@@ -1,8 +1,8 @@
 
-import json
 import hashlib
+import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -266,20 +266,19 @@ def record_batch_metadata(
             error_message = EXCLUDED.error_message;
     """
 
-    with get_connection() as conn:
-        with conn.cursor() as cursor:
-            cursor.execute(
-                query,
-                (
-                    batch_id,
-                    source,
-                    ingested_at or datetime.now(timezone.utc),
-                    record_count,
-                    status,
-                    file_path,
-                    error_message
-                )
+    with get_connection() as conn, conn.cursor() as cursor:
+        cursor.execute(
+            query,
+            (
+                batch_id,
+                source,
+                ingested_at or datetime.now(UTC),
+                record_count,
+                status,
+                file_path,
+                error_message
             )
+        )
 
 
 # --------------------------------------------------
@@ -295,7 +294,7 @@ def process_file(file_path, source, stations):
         return
 
     batch_id = generate_batch_id(source, file_path)
-    ingested_at = datetime.now(timezone.utc)
+    ingested_at = datetime.now(UTC)
 
     try:
         with file_path.open("r") as file:

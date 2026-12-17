@@ -2,15 +2,14 @@
 import argparse
 import json
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import yaml
 
 from config.logging import setup_logging
-from ingestion.openaq_client import get_hourly_measurements
 from ingestion.open_meteo_client import get_recent_weather
-
+from ingestion.openaq_client import get_hourly_measurements
 
 logger = logging.getLogger(__name__)
 
@@ -71,7 +70,7 @@ def run_incremental(lookback_hours=48):
 
     stations = load_stations()
 
-    datetime_to = datetime.now(timezone.utc)
+    datetime_to = datetime.now(UTC)
     datetime_from = datetime_to - timedelta(hours=lookback_hours)
 
     # One timestamp shared by all files in this run.
