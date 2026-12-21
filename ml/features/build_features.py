@@ -212,42 +212,21 @@ def build_origin_features(
 
     df = station_df.copy()
 
-    pm25 = df["pm25_mean"]
+    pm25 = df["pm25_mean"].ffill(limit=2)
+    past_mean = df["pm25_mean"].expanding(min_periods=1).mean()
 
-    # Lag features.
-    for lag in LAG_HOURS:
-        df[f"pm25_lag_{lag}"] = pm25.shift(lag)
+    # Rolling features (with past-only fallback)
+    df["pm25_rolling_mean_6h"] = pm25.rolling(6, min_periods=1).mean().fillna(past_mean)
+    df["pm25_rolling_mean_24h"] = pm25.rolling(24, min_periods=1).mean().fillna(past_mean)
+    df["pm25_rolling_std_24h"] = pm25.rolling(24, min_periods=2).std().fillna(0.0)
+    df["pm25_rolling_mean_7d"] = pm25.rolling(168, min_periods=1).mean().fillna(past_mean)
 
-    # Rolling features include the current origin hour,
-    # never any future observation.
-    df["pm25_rolling_mean_6h"] = (
-        pm25.rolling(
-            window=6,
-            min_periods=6,
-        ).mean()
-    )
-
-    df["pm25_rolling_mean_24h"] = (
-        pm25.rolling(
-            window=24,
-            min_periods=24,
-        ).mean()
-    )
-
-    df["pm25_rolling_std_24h"] = (
-        pm25.rolling(
-            window=24,
-            min_periods=24,
-        ).std()
-    )
-
-    df["pm25_rolling_mean_7d"] = (
-        pm25.rolling(
-            window=168,
-            min_periods=168,
-        ).mean()
-    )
-
+    # Lag features (each falls back to its matching window mean)
+    df["pm25_lag_1"] = pm25.shift(1).fillna(df["pm25_rolling_mean_6h"])
+    df["pm25_lag_3"] = pm25.shift(3).fillna(df["pm25_rolling_mean_6h"])
+    df["pm25_lag_6"] = pm25.shift(6).fillna(df["pm25_rolling_mean_6h"])
+    df["pm25_lag_24"] = pm25.shift(24).fillna(df["pm25_rolling_mean_24h"])
+    df["pm25_lag_168"] = pm25.shift(168).fillna(df["pm25_rolling_mean_7d"])
     return df
 
 
