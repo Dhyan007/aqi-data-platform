@@ -9,28 +9,12 @@ import pandas as pd
 
 from config.logging import setup_logging
 from ingestion.database import get_connection
+from ml.features.inference import build_station_inference_features
 
 logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODEL_DIR = PROJECT_ROOT / "models" / "production"
-
-FEATURE_COLUMNS = [
-    "horizon",
-    "pm25_lag_1",
-    "pm25_lag_3",
-    "pm25_lag_6",
-    "pm25_lag_24",
-    "pm25_lag_168",
-    "pm25_rolling_mean_6h",
-    "pm25_rolling_mean_24h",
-    "pm25_rolling_std_24h",
-    "pm25_rolling_mean_7d",
-    "hour_of_day",
-    "day_of_week",
-    "month",
-    "is_weekend",
-]
 
 
 def load_production_model():
@@ -70,84 +54,6 @@ def get_eligible_stations():
 
     return [row[0] for row in rows]
 
-
-def get_station_history(station_id):
-    query = """
-        SELECT hour, pm25_mean
-        FROM gold_station_hourly_environment
-        WHERE station_id = %s
-          AND pm25_mean IS NOT NULL
-        ORDER BY hour DESC
-        LIMIT 200;
-    """
-
-    with get_connection() as conn:
-        rows = conn.execute(query, (station_id,)).fetchall()
-
-    if not rows:
-        return None
-
-    history = pd.DataFrame(rows, columns=["hour", "pm25_mean"])
-    history["hour"] = pd.to_datetime(history["hour"], utc=True)
-
-    history = (
-        history.sort_values("hour")
-        .drop_duplicates(subset=["hour"], keep="last")
-        .set_index("hour")["pm25_mean"]
-        .astype(float)
-    )
-
-    return history
-
-
-def build_forecast_features(history):
-    if history is None or history.empty:
-        return None, None
-
-    forecast_origin = history.index.max().floor("h")
-
-    # Build a continuous hourly series without interpolating missing values.
-    hourly_index = pd.date_range(
-        start=history.index.min().floor("h"),
-        end=forecast_origin,
-        freq="h",
-    )
-    hourly = history.reindex(hourly_index)
-
-    # The 168-hour lag needs at least 169 hourly positions.
-    if len(hourly) < 169:
-        return None, None
-
-    features_at_origin = {
-        "pm25_lag_1": hourly.shift(1).iloc[-1],
-        "pm25_lag_3": hourly.shift(3).iloc[-1],
-        "pm25_lag_6": hourly.shift(6).iloc[-1],
-        "pm25_lag_24": hourly.shift(24).iloc[-1],
-        "pm25_lag_168": hourly.shift(168).iloc[-1],
-        "pm25_rolling_mean_6h": hourly.rolling(6).mean().iloc[-1],
-        "pm25_rolling_mean_24h": hourly.rolling(24).mean().iloc[-1],
-        "pm25_rolling_std_24h": hourly.rolling(24).std().iloc[-1],
-        "pm25_rolling_mean_7d": hourly.rolling(168).mean().iloc[-1],
-    }
-
-    rows = []
-
-    for horizon in range(1, 25):
-        target_timestamp = forecast_origin + pd.Timedelta(hours=horizon)
-
-        row = {
-            **features_at_origin,
-            "horizon": horizon,
-            "hour_of_day": target_timestamp.hour,
-            "day_of_week": target_timestamp.dayofweek,
-            "month": target_timestamp.month,
-            "is_weekend": int(target_timestamp.dayofweek >= 5),
-        }
-        rows.append(row)
-
-    features = pd.DataFrame(rows, columns=FEATURE_COLUMNS)
-
-    return forecast_origin, features
 
 
 def save_forecasts(
@@ -211,9 +117,8 @@ def main():
 
     for station_id in stations:
         try:
-            history = get_station_history(station_id)
 
-            forecast_origin, features = build_forecast_features(history)
+            forecast_origin, features, _ = build_station_inference_features(station_id, 24)
 
             if features is None:
                 logger.warning(

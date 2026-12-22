@@ -2,15 +2,14 @@ import json
 import logging
 import pickle
 from contextlib import asynccontextmanager
-from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 from fastapi import FastAPI, HTTPException
 
 from config.logging import setup_logging
 from ingestion.database import get_connection
+from ml.features.inference import build_station_inference_features
 from ml.serving.schemas import (
     ForecastPoint,
     PredictRequest,
@@ -24,23 +23,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PRODUCTION_DIR = PROJECT_ROOT / "models" / "production"
 MODEL_PATH = PRODUCTION_DIR / "model.pkl"
 METADATA_PATH = PRODUCTION_DIR / "metadata.json"
-
-FEATURE_COLUMNS = [
-    "horizon",
-    "pm25_lag_1",
-    "pm25_lag_3",
-    "pm25_lag_6",
-    "pm25_lag_24",
-    "pm25_lag_168",
-    "pm25_rolling_mean_6h",
-    "pm25_rolling_mean_24h",
-    "pm25_rolling_std_24h",
-    "pm25_rolling_mean_7d",
-    "hour_of_day",
-    "day_of_week",
-    "month",
-    "is_weekend",
-]
 
 
 def load_production_model():
@@ -109,127 +91,6 @@ def execute_query(query, params=None):
     ]
 
 
-def get_station_history(station_id):
-    """Fetch recent hourly PM2.5 history for one station."""
-
-    query = """
-        SELECT
-            station_id,
-            hour,
-            pm25_mean
-        FROM gold_station_hourly_environment
-        WHERE station_id = %s
-          AND pm25_mean IS NOT NULL
-        ORDER BY hour DESC
-        LIMIT 200
-    """
-
-    rows = execute_query(query, (station_id,))
-
-    if not rows:
-        raise HTTPException(
-            status_code=404,
-            detail=f"No PM2.5 history found for station {station_id}.",
-        )
-
-    history = pd.DataFrame(rows)
-
-    history["hour"] = pd.to_datetime(
-        history["hour"], utc=True
-    )
-
-    history["pm25_mean"] = pd.to_numeric(
-        history["pm25_mean"], errors="coerce"
-    )
-
-    history = (
-        history.dropna(subset=["pm25_mean"])
-        .drop_duplicates(subset=["hour"], keep="last")
-        .sort_values("hour")
-        .set_index("hour")
-    )
-
-    if history.empty:
-        raise HTTPException(
-            status_code=404,
-            detail="Station has no usable PM2.5 observations.",
-        )
-
-    return history["pm25_mean"]
-
-
-def build_forecast_features(history, forecast_horizon):
-    """Reproduce the training-time historical and calendar features."""
-
-    history = history.sort_index()
-
-    forecast_origin = history.index.max()
-
-    # Create a continuous hourly index without interpolating missing values.
-    hourly_index = pd.date_range(
-        start=history.index.min(),
-        end=forecast_origin,
-        freq="h",
-        tz="UTC",
-    )
-
-    series = history.reindex(hourly_index)
-
-    if len(series) < 169:
-        raise HTTPException(
-            status_code=422,
-            detail=(
-                "Insufficient history. At least 169 hourly positions "
-                "are required to calculate the 168-hour lag."
-            ),
-        )
-
-    # Historical features must be calculated only at forecast origin.
-    historical_features = {
-        "pm25_lag_1": series.shift(1).iloc[-1],
-        "pm25_lag_3": series.shift(3).iloc[-1],
-        "pm25_lag_6": series.shift(6).iloc[-1],
-        "pm25_lag_24": series.shift(24).iloc[-1],
-        "pm25_lag_168": series.shift(168).iloc[-1],
-        "pm25_rolling_mean_6h": (
-            series.rolling(6, min_periods=6).mean().iloc[-1]
-        ),
-        "pm25_rolling_mean_24h": (
-            series.rolling(24, min_periods=24).mean().iloc[-1]
-        ),
-        "pm25_rolling_std_24h": (
-            series.rolling(24, min_periods=24).std().iloc[-1]
-        ),
-        "pm25_rolling_mean_7d": (
-            series.rolling(168, min_periods=168).mean().iloc[-1]
-        ),
-    }
-
-    feature_rows = []
-    timestamps = []
-
-    for horizon in range(1, forecast_horizon + 1):
-        target_timestamp = forecast_origin + timedelta(hours=horizon)
-
-        row = {
-            "horizon": horizon,
-            **historical_features,
-            "hour_of_day": target_timestamp.hour,
-            "day_of_week": target_timestamp.dayofweek,
-            "month": target_timestamp.month,
-            "is_weekend": int(target_timestamp.dayofweek >= 5),
-        }
-
-        feature_rows.append(row)
-        timestamps.append(target_timestamp)
-
-    features = pd.DataFrame(
-        feature_rows,
-        columns=FEATURE_COLUMNS,
-    )
-
-    return features, timestamps
-
 
 @app.get("/health")
 def health():
@@ -292,14 +153,17 @@ def predict(request: PredictRequest):
         )
 
     try:
-        history = get_station_history(request.station_id)
+        try:
+            _, features, timestamps = build_station_inference_features(
+                request.station_id,
+                request.forecast_horizon,
+            )
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail=str(exc),
+            ) from exc
 
-        features, timestamps = build_forecast_features(
-            history,
-            request.forecast_horizon,
-        )
-
-        # The model receives exactly the training feature columns.
         predictions = app.state.model.predict(features)
 
         predictions = np.maximum(
@@ -335,7 +199,7 @@ def predict(request: PredictRequest):
     except HTTPException:
         raise
 
-    except Exception:
+    except Exception as exc:
         logger.exception(
             "Prediction failed for station %s",
             request.station_id,
@@ -344,4 +208,4 @@ def predict(request: PredictRequest):
         raise HTTPException(
             status_code=500,
             detail="Prediction failed. Check application logs.",
-        )
+        ) from exc
