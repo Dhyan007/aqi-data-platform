@@ -70,35 +70,34 @@ def load_locations():
             updated_at = CURRENT_TIMESTAMP;
     """
 
-    with get_connection() as conn:
-        with conn.cursor() as cur:
-            for location in locations:
-                country = location.get("country") or {}
-                provider = location.get("provider") or {}
-                owner = location.get("owner") or {}
-                coordinates = location.get("coordinates") or {}
+    records = []
+    for location in locations:
+        country = location.get("country") or {}
+        provider = location.get("provider") or {}
+        owner = location.get("owner") or {}
+        coordinates = location.get("coordinates") or {}
+        records.append(
+            (
+                location["id"],
+                location.get("name"),
+                location.get("locality"),
+                location.get("timezone"),
+                country.get("code"),
+                country.get("name"),
+                provider.get("name"),
+                owner.get("name"),
+                location.get("isMobile"),
+                location.get("isMonitor"),
+                coordinates.get("latitude"),
+                coordinates.get("longitude"),
+                location.get("bounds"),
+                parse_datetime(location.get("datetimeFirst")),
+                parse_datetime(location.get("datetimeLast")),
+            )
+        )
 
-                cur.execute(
-                    insert_query,
-                    (
-                        location["id"],
-                        location.get("name"),
-                        location.get("locality"),
-                        location.get("timezone"),
-                        country.get("code"),
-                        country.get("name"),
-                        provider.get("name"),
-                        owner.get("name"),
-                        location.get("isMobile"),
-                        location.get("isMonitor"),
-                        coordinates.get("latitude"),
-                        coordinates.get("longitude"),
-                        location.get("bounds"),
-                        parse_datetime(location.get("datetimeFirst")),
-                        parse_datetime(location.get("datetimeLast")),
-                    ),
-                )
-
+    with get_connection() as conn, conn.cursor() as cur:
+        cur.executemany(insert_query, records)
         conn.commit()
 
     logger.info("Loaded %d locations", len(locations))

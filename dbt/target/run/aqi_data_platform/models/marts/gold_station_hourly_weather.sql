@@ -2,7 +2,7 @@
   
     
 
-  create  table "aqi_metadata"."public"."gold_station_hourly_weather__dbt_tmp"
+  create  table "neondb"."public"."gold_station_hourly_weather__dbt_tmp"
   
   
     as
@@ -24,7 +24,7 @@ WITH ranked_weather AS (
             PARTITION BY station_id, DATE_TRUNC('hour', observed_at)
             ORDER BY observed_at DESC, ingested_at DESC
         ) AS row_num
-    FROM "aqi_metadata"."public"."silver_weather_observations"
+    FROM "neondb"."public"."silver_weather_observations"
     WHERE quality_flag = 'valid'
 )
 

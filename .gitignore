@@ -1,15 +1,25 @@
-
-# Environment
+# Environment & Secrets
 .venv/
 .env
+.neon
+node_modules/
 
 # Python
 __pycache__/
 *.pyc
 
-# Data
+# Data & Local MLflow / dbt Build Artifacts
 data/raw/
 data/processed/
+data/bronze/
+data/features/
+data/metadata/
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+mlruns/
+mlflow.db
+*.ipynb
 
 # IDE
 .vscode/
@@ -21,4 +31,4 @@ data/processed/
 # Testing
 .pytest_cache/
 .ruff_cache/
-
+node_modules/

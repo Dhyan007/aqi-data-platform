@@ -2437,3 +2437,2267 @@ where parent.to_field is null
 [0m23:00:27.989007 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104b0cb90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108de82d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108c31a10>]}
 [0m23:00:27.989189 [debug] [MainThread]: Flushing usage events
 [0m23:00:29.436587 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:44:25.249472 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10791d450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078ea210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107954d90>]}
+
+
+============================== 01:44:25.254338 | 84973a0e-2e13-40b5-9a61-d349e64288e1 ==============================
+[0m01:44:25.254338 [info ] [MainThread]: Running with dbt=1.10.15
+[0m01:44:25.254712 [debug] [MainThread]: running dbt with arguments {'invocation_command': 'dbt run --profiles-dir .', 'profiles_dir': '.', 'target_path': 'None', 'log_format': 'default', 'cache_selected_only': 'False', 'partial_parse': 'True', 'empty': 'False', 'use_experimental_parser': 'False', 'no_print': 'None', 'debug': 'False', 'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'version_check': 'True', 'indirect_selection': 'eager', 'printer_width': '80', 'warn_error': 'None', 'introspect': 'True', 'quiet': 'False', 'use_colors': 'True', 'log_path': '/Users/dhyan/aqi-data-platform/dbt/logs', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'log_cache_events': 'False', 'static_parser': 'True'}
+[0m01:44:25.425281 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108680f10>]}
+[0m01:44:25.452063 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104d88dd0>]}
+[0m01:44:25.452720 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m01:44:25.525786 [debug] [MainThread]: checksum: 14a228079bd6df63ba81633f9a3cf44ecfaa31056ac397c602753ec895dbf885, vars: {}, profile: , target: , version: 1.10.15
+[0m01:44:25.575914 [info ] [MainThread]: Unable to do partial parsing because profile has changed
+[0m01:44:25.576288 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10722bad0>]}
+[0m01:44:26.172951 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.aqi_data_platform.staging
+[0m01:44:26.177981 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108da4e90>]}
+[0m01:44:26.220572 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/dhyan/aqi-data-platform/dbt/target/manifest.json
+[0m01:44:26.221926 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/dhyan/aqi-data-platform/dbt/target/semantic_manifest.json
+[0m01:44:26.235200 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108eea390>]}
+[0m01:44:26.235522 [info ] [MainThread]: Found 5 models, 12 data tests, 3 sources, 478 macros
+[0m01:44:26.235714 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d99dd0>]}
+[0m01:44:26.236755 [info ] [MainThread]: 
+[0m01:44:26.236943 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m01:44:26.237100 [info ] [MainThread]: 
+[0m01:44:26.237356 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m01:44:26.239266 [debug] [ThreadPool]: Acquiring new postgres connection 'list_neondb'
+[0m01:44:26.314303 [debug] [ThreadPool]: Using postgres connection "list_neondb"
+[0m01:44:26.314564 [debug] [ThreadPool]: On list_neondb: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "list_neondb"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m01:44:26.314735 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:44:27.150715 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.836 seconds
+[0m01:44:27.153158 [debug] [ThreadPool]: On list_neondb: Close
+[0m01:44:27.156248 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_neondb, now list_neondb_public)
+[0m01:44:27.165148 [debug] [ThreadPool]: Using postgres connection "list_neondb_public"
+[0m01:44:27.165820 [debug] [ThreadPool]: On list_neondb_public: BEGIN
+[0m01:44:27.166284 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m01:44:27.741060 [debug] [ThreadPool]: SQL status: BEGIN in 0.575 seconds
+[0m01:44:27.742036 [debug] [ThreadPool]: Using postgres connection "list_neondb_public"
+[0m01:44:27.742742 [debug] [ThreadPool]: On list_neondb_public: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "list_neondb_public"} */
+select
+      'neondb' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'neondb' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'neondb' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+  
+[0m01:44:27.822630 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.079 seconds
+[0m01:44:27.825872 [debug] [ThreadPool]: On list_neondb_public: ROLLBACK
+[0m01:44:27.892247 [debug] [ThreadPool]: On list_neondb_public: Close
+[0m01:44:27.903189 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:27.903743 [debug] [MainThread]: On master: BEGIN
+[0m01:44:27.904081 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m01:44:28.585550 [debug] [MainThread]: SQL status: BEGIN in 0.681 seconds
+[0m01:44:28.586497 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:28.587251 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m01:44:28.741620 [debug] [MainThread]: SQL status: SELECT 0 in 0.153 seconds
+[0m01:44:28.744124 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108df78d0>]}
+[0m01:44:28.746013 [debug] [MainThread]: On master: ROLLBACK
+[0m01:44:28.830704 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:28.831522 [debug] [MainThread]: On master: BEGIN
+[0m01:44:28.989890 [debug] [MainThread]: SQL status: BEGIN in 0.157 seconds
+[0m01:44:28.991364 [debug] [MainThread]: On master: COMMIT
+[0m01:44:28.991903 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:28.992369 [debug] [MainThread]: On master: COMMIT
+[0m01:44:29.075875 [debug] [MainThread]: SQL status: COMMIT in 0.083 seconds
+[0m01:44:29.077609 [debug] [MainThread]: On master: Close
+[0m01:44:29.085817 [debug] [Thread-1 (]: Began running node model.aqi_data_platform.gold_station_hourly_pm25
+[0m01:44:29.086546 [debug] [Thread-2 (]: Began running node model.aqi_data_platform.gold_station_hourly_weather
+[0m01:44:29.087133 [debug] [Thread-3 (]: Began running node model.aqi_data_platform.gold_station_metadata
+[0m01:44:29.087956 [info ] [Thread-1 (]: 1 of 5 START sql table model public.gold_station_hourly_pm25 ................... [RUN]
+[0m01:44:29.088731 [info ] [Thread-2 (]: 2 of 5 START sql table model public.gold_station_hourly_weather ................ [RUN]
+[0m01:44:29.089515 [info ] [Thread-3 (]: 3 of 5 START sql table model public.gold_station_metadata ...................... [RUN]
+[0m01:44:29.090312 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_neondb_public, now model.aqi_data_platform.gold_station_hourly_pm25)
+[0m01:44:29.091045 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.aqi_data_platform.gold_station_hourly_weather'
+[0m01:44:29.091731 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.aqi_data_platform.gold_station_metadata'
+[0m01:44:29.092300 [debug] [Thread-1 (]: Began compiling node model.aqi_data_platform.gold_station_hourly_pm25
+[0m01:44:29.092828 [debug] [Thread-2 (]: Began compiling node model.aqi_data_platform.gold_station_hourly_weather
+[0m01:44:29.093314 [debug] [Thread-3 (]: Began compiling node model.aqi_data_platform.gold_station_metadata
+[0m01:44:29.103653 [debug] [Thread-1 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:44:29.107367 [debug] [Thread-2 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:44:29.110176 [debug] [Thread-3 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_metadata"
+[0m01:44:29.111374 [debug] [Thread-2 (]: Began executing node model.aqi_data_platform.gold_station_hourly_weather
+[0m01:44:29.111807 [debug] [Thread-1 (]: Began executing node model.aqi_data_platform.gold_station_hourly_pm25
+[0m01:44:29.112214 [debug] [Thread-3 (]: Began executing node model.aqi_data_platform.gold_station_metadata
+[0m01:44:29.143264 [debug] [Thread-2 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:44:29.145922 [debug] [Thread-1 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:44:29.148275 [debug] [Thread-3 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_metadata"
+[0m01:44:29.149227 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:44:29.149523 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:44:29.149817 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:44:29.150043 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: BEGIN
+[0m01:44:29.150283 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: BEGIN
+[0m01:44:29.150506 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: BEGIN
+[0m01:44:29.150725 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m01:44:29.150944 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m01:44:29.151152 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m01:44:29.730889 [debug] [Thread-1 (]: SQL status: BEGIN in 0.579 seconds
+[0m01:44:29.731769 [debug] [Thread-3 (]: SQL status: BEGIN in 0.580 seconds
+[0m01:44:29.732397 [debug] [Thread-2 (]: SQL status: BEGIN in 0.582 seconds
+[0m01:44:29.733107 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:44:29.733649 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:44:29.734268 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:44:29.734996 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_pm25"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_hourly_pm25__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+SELECT
+    station_id,
+    DATE_TRUNC('hour', observed_at) AS hour,
+    AVG(value) AS pm25_mean,
+    MIN(value) AS pm25_min,
+    MAX(value) AS pm25_max,
+    COUNT(*) AS measurement_count,
+    FALSE AS missing_flag
+FROM "neondb"."public"."silver_air_quality_measurements"
+WHERE quality_flag = 'valid'
+  AND LOWER(pollutant) = 'pm25'
+  AND observed_at <= CURRENT_TIMESTAMP
+GROUP BY
+    station_id,
+    DATE_TRUNC('hour', observed_at)
+  );
+  
+[0m01:44:29.735748 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_metadata"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_metadata__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+SELECT
+    id AS station_id,
+    name AS station_name,
+    locality,
+    country_name,
+    latitude,
+    longitude,
+    is_monitor
+FROM "neondb"."public"."locations"
+  );
+  
+[0m01:44:29.736611 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_weather"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_hourly_weather__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+WITH ranked_weather AS (
+    SELECT
+        station_id,
+        DATE_TRUNC('hour', observed_at) AS hour,
+        temperature_2m,
+        relative_humidity_2m,
+        wind_speed_10m,
+        wind_direction_10m,
+        precipitation,
+        surface_pressure,
+        ROW_NUMBER() OVER (
+            PARTITION BY station_id, DATE_TRUNC('hour', observed_at)
+            ORDER BY observed_at DESC, ingested_at DESC
+        ) AS row_num
+    FROM "neondb"."public"."silver_weather_observations"
+    WHERE quality_flag = 'valid'
+)
+
+SELECT
+    station_id,
+    hour,
+    temperature_2m AS temperature,
+    relative_humidity_2m AS relative_humidity,
+    wind_speed_10m AS wind_speed,
+    wind_direction_10m AS wind_direction,
+    precipitation,
+    surface_pressure
+FROM ranked_weather
+WHERE row_num = 1
+  );
+  
+[0m01:44:29.807716 [debug] [Thread-3 (]: SQL status: SELECT 788 in 0.070 seconds
+[0m01:44:29.823663 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:44:29.824401 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_metadata"} */
+alter table "neondb"."public"."gold_station_metadata__dbt_tmp" rename to "gold_station_metadata"
+[0m01:44:29.853560 [debug] [Thread-1 (]: SQL status: SELECT 12071 in 0.116 seconds
+[0m01:44:29.854274 [debug] [Thread-2 (]: SQL status: SELECT 18000 in 0.117 seconds
+[0m01:44:29.859248 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:44:29.863572 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:44:29.864161 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_pm25"} */
+alter table "neondb"."public"."gold_station_hourly_pm25__dbt_tmp" rename to "gold_station_hourly_pm25"
+[0m01:44:29.864723 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_weather"} */
+alter table "neondb"."public"."gold_station_hourly_weather__dbt_tmp" rename to "gold_station_hourly_weather"
+[0m01:44:29.896585 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.072 seconds
+[0m01:44:29.918142 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: COMMIT
+[0m01:44:29.918832 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:44:29.919280 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: COMMIT
+[0m01:44:29.938459 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.073 seconds
+[0m01:44:29.939003 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.074 seconds
+[0m01:44:29.940834 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: COMMIT
+[0m01:44:29.942572 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: COMMIT
+[0m01:44:29.943025 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:44:29.943439 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:44:29.943840 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: COMMIT
+[0m01:44:29.944219 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: COMMIT
+[0m01:44:29.986529 [debug] [Thread-3 (]: SQL status: COMMIT in 0.067 seconds
+[0m01:44:29.991109 [debug] [Thread-3 (]: Applying DROP to: "neondb"."public"."gold_station_metadata__dbt_backup"
+[0m01:44:29.995933 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:44:29.996305 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_metadata"} */
+drop table if exists "neondb"."public"."gold_station_metadata__dbt_backup" cascade
+[0m01:44:30.015398 [debug] [Thread-2 (]: SQL status: COMMIT in 0.071 seconds
+[0m01:44:30.015655 [debug] [Thread-1 (]: SQL status: COMMIT in 0.071 seconds
+[0m01:44:30.017838 [debug] [Thread-2 (]: Applying DROP to: "neondb"."public"."gold_station_hourly_weather__dbt_backup"
+[0m01:44:30.019079 [debug] [Thread-1 (]: Applying DROP to: "neondb"."public"."gold_station_hourly_pm25__dbt_backup"
+[0m01:44:30.019523 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:44:30.019947 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:44:30.020158 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_weather"} */
+drop table if exists "neondb"."public"."gold_station_hourly_weather__dbt_backup" cascade
+[0m01:44:30.020366 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_pm25"} */
+drop table if exists "neondb"."public"."gold_station_hourly_pm25__dbt_backup" cascade
+[0m01:44:30.060803 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.064 seconds
+[0m01:44:30.064016 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: Close
+[0m01:44:30.065211 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108b7a350>]}
+[0m01:44:30.065580 [info ] [Thread-3 (]: 3 of 5 OK created sql table model public.gold_station_metadata ................. [[32mSELECT 788[0m in 0.97s]
+[0m01:44:30.065884 [debug] [Thread-3 (]: Finished running node model.aqi_data_platform.gold_station_metadata
+[0m01:44:30.089781 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.069 seconds
+[0m01:44:30.090063 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.069 seconds
+[0m01:44:30.090876 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: Close
+[0m01:44:30.091550 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: Close
+[0m01:44:30.092066 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108703e50>]}
+[0m01:44:30.092317 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1091652d0>]}
+[0m01:44:30.092711 [info ] [Thread-2 (]: 2 of 5 OK created sql table model public.gold_station_hourly_weather ........... [[32mSELECT 18000[0m in 1.00s]
+[0m01:44:30.093074 [info ] [Thread-1 (]: 1 of 5 OK created sql table model public.gold_station_hourly_pm25 .............. [[32mSELECT 12071[0m in 1.00s]
+[0m01:44:30.093382 [debug] [Thread-2 (]: Finished running node model.aqi_data_platform.gold_station_hourly_weather
+[0m01:44:30.093652 [debug] [Thread-1 (]: Finished running node model.aqi_data_platform.gold_station_hourly_pm25
+[0m01:44:30.094126 [debug] [Thread-4 (]: Began running node model.aqi_data_platform.gold_station_coverage
+[0m01:44:30.094318 [debug] [Thread-3 (]: Began running node model.aqi_data_platform.gold_station_hourly_environment
+[0m01:44:30.094581 [info ] [Thread-4 (]: 4 of 5 START sql table model public.gold_station_coverage ...................... [RUN]
+[0m01:44:30.094840 [info ] [Thread-3 (]: 5 of 5 START sql table model public.gold_station_hourly_environment ............ [RUN]
+[0m01:44:30.095948 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.aqi_data_platform.gold_station_metadata, now model.aqi_data_platform.gold_station_hourly_environment)
+[0m01:44:30.095194 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.aqi_data_platform.gold_station_coverage'
+[0m01:44:30.096247 [debug] [Thread-3 (]: Began compiling node model.aqi_data_platform.gold_station_hourly_environment
+[0m01:44:30.096526 [debug] [Thread-4 (]: Began compiling node model.aqi_data_platform.gold_station_coverage
+[0m01:44:30.098777 [debug] [Thread-3 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:44:30.101559 [debug] [Thread-4 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_coverage"
+[0m01:44:30.102145 [debug] [Thread-4 (]: Began executing node model.aqi_data_platform.gold_station_coverage
+[0m01:44:30.102357 [debug] [Thread-3 (]: Began executing node model.aqi_data_platform.gold_station_hourly_environment
+[0m01:44:30.105265 [debug] [Thread-4 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_coverage"
+[0m01:44:30.107302 [debug] [Thread-3 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:44:30.107820 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:44:30.108031 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:44:30.108226 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: BEGIN
+[0m01:44:30.108413 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: BEGIN
+[0m01:44:30.108596 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m01:44:30.108773 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m01:44:30.764369 [debug] [Thread-3 (]: SQL status: BEGIN in 0.655 seconds
+[0m01:44:30.765577 [debug] [Thread-4 (]: SQL status: BEGIN in 0.657 seconds
+[0m01:44:30.766844 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:44:30.767980 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:44:30.769032 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_environment"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_hourly_environment__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+SELECT
+    pm.station_id,
+    pm.hour,
+
+    pm.pm25_mean,
+    pm.pm25_min,
+    pm.pm25_max,
+    pm.measurement_count,
+    pm.missing_flag,
+
+    weather.temperature,
+    weather.relative_humidity,
+    weather.wind_speed,
+    weather.wind_direction,
+    weather.precipitation,
+    weather.surface_pressure
+
+FROM "neondb"."public"."gold_station_hourly_pm25" AS pm
+
+LEFT JOIN "neondb"."public"."gold_station_hourly_weather" AS weather
+    ON pm.station_id = weather.station_id
+   AND pm.hour = weather.hour
+  );
+  
+[0m01:44:30.769939 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_coverage"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_coverage__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+SELECT
+    station_id,
+    DATE(hour) AS date,
+    24 AS expected_hours,
+    COUNT(DISTINCT hour) AS observed_hours,
+
+    ROUND(
+        COUNT(DISTINCT hour) * 100.0 / 24.0,
+        2
+    ) AS coverage_percentage
+
+FROM "neondb"."public"."gold_station_hourly_pm25"
+
+GROUP BY
+    station_id,
+    DATE(hour)
+  );
+  
+[0m01:44:30.863474 [debug] [Thread-3 (]: SQL status: SELECT 12071 in 0.092 seconds
+[0m01:44:30.872576 [debug] [Thread-4 (]: SQL status: SELECT 579 in 0.101 seconds
+[0m01:44:30.872032 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:44:30.877539 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:44:30.878208 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_environment"} */
+alter table "neondb"."public"."gold_station_hourly_environment__dbt_tmp" rename to "gold_station_hourly_environment"
+[0m01:44:30.879005 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_coverage"} */
+alter table "neondb"."public"."gold_station_coverage__dbt_tmp" rename to "gold_station_coverage"
+[0m01:44:30.961198 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.081 seconds
+[0m01:44:30.963832 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.084 seconds
+[0m01:44:30.967054 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: COMMIT
+[0m01:44:30.969431 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: COMMIT
+[0m01:44:30.970050 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:44:30.970602 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:44:30.971117 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: COMMIT
+[0m01:44:30.971617 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: COMMIT
+[0m01:44:31.048946 [debug] [Thread-3 (]: SQL status: COMMIT in 0.076 seconds
+[0m01:44:31.049777 [debug] [Thread-4 (]: SQL status: COMMIT in 0.078 seconds
+[0m01:44:31.055199 [debug] [Thread-3 (]: Applying DROP to: "neondb"."public"."gold_station_hourly_environment__dbt_backup"
+[0m01:44:31.059560 [debug] [Thread-4 (]: Applying DROP to: "neondb"."public"."gold_station_coverage__dbt_backup"
+[0m01:44:31.063458 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:44:31.064623 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:44:31.065220 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_environment"} */
+drop table if exists "neondb"."public"."gold_station_hourly_environment__dbt_backup" cascade
+[0m01:44:31.065773 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_coverage"} */
+drop table if exists "neondb"."public"."gold_station_coverage__dbt_backup" cascade
+[0m01:44:31.150080 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.083 seconds
+[0m01:44:31.150805 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.084 seconds
+[0m01:44:31.153053 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: Close
+[0m01:44:31.155130 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: Close
+[0m01:44:31.156791 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1092d3a90>]}
+[0m01:44:31.157652 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '84973a0e-2e13-40b5-9a61-d349e64288e1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1092c8b50>]}
+[0m01:44:31.158828 [info ] [Thread-3 (]: 5 of 5 OK created sql table model public.gold_station_hourly_environment ....... [[32mSELECT 12071[0m in 1.06s]
+[0m01:44:31.159913 [info ] [Thread-4 (]: 4 of 5 OK created sql table model public.gold_station_coverage ................. [[32mSELECT 579[0m in 1.06s]
+[0m01:44:31.160827 [debug] [Thread-3 (]: Finished running node model.aqi_data_platform.gold_station_hourly_environment
+[0m01:44:31.162449 [debug] [Thread-4 (]: Finished running node model.aqi_data_platform.gold_station_coverage
+[0m01:44:31.168161 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:31.168900 [debug] [MainThread]: On master: BEGIN
+[0m01:44:31.169389 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m01:44:31.843824 [debug] [MainThread]: SQL status: BEGIN in 0.674 seconds
+[0m01:44:31.845967 [debug] [MainThread]: On master: COMMIT
+[0m01:44:31.847575 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:31.848525 [debug] [MainThread]: On master: COMMIT
+[0m01:44:31.933565 [debug] [MainThread]: SQL status: COMMIT in 0.084 seconds
+[0m01:44:31.934681 [debug] [MainThread]: On master: Close
+[0m01:44:31.936066 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m01:44:31.936787 [debug] [MainThread]: Connection 'model.aqi_data_platform.gold_station_hourly_pm25' was properly closed.
+[0m01:44:31.937325 [debug] [MainThread]: Connection 'model.aqi_data_platform.gold_station_hourly_weather' was properly closed.
+[0m01:44:31.937885 [debug] [MainThread]: Connection 'model.aqi_data_platform.gold_station_hourly_environment' was properly closed.
+[0m01:44:31.938364 [debug] [MainThread]: Connection 'model.aqi_data_platform.gold_station_coverage' was properly closed.
+[0m01:44:31.939456 [info ] [MainThread]: 
+[0m01:44:31.940781 [info ] [MainThread]: Finished running 5 table models in 0 hours 0 minutes and 5.70 seconds (5.70s).
+[0m01:44:31.942741 [debug] [MainThread]: Command end result
+[0m01:44:31.974276 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/dhyan/aqi-data-platform/dbt/target/manifest.json
+[0m01:44:31.977550 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/dhyan/aqi-data-platform/dbt/target/semantic_manifest.json
+[0m01:44:31.983952 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/dhyan/aqi-data-platform/dbt/target/run_results.json
+[0m01:44:31.984315 [info ] [MainThread]: 
+[0m01:44:31.984699 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m01:44:31.984986 [info ] [MainThread]: 
+[0m01:44:31.985302 [info ] [MainThread]: Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=5
+[0m01:44:32.000261 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 6.79976, "process_in_blocks": "0", "process_kernel_time": 0.372715, "process_mem_max_rss": "138526720", "process_out_blocks": "0", "process_user_time": 1.942135}
+[0m01:44:32.000780 [debug] [MainThread]: Command `dbt run` succeeded at 01:44:32.000709 after 6.80 seconds
+[0m01:44:32.001227 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107956090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x103674dd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078ebf50>]}
+[0m01:44:32.001582 [debug] [MainThread]: Flushing usage events
+[0m01:44:33.677827 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:44:34.830129 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108c059d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d72250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d730d0>]}
+
+
+============================== 01:44:34.833003 | a5a6b9c9-e2ed-479b-9f82-6b9c53f5407e ==============================
+[0m01:44:34.833003 [info ] [MainThread]: Running with dbt=1.10.15
+[0m01:44:34.833390 [debug] [MainThread]: running dbt with arguments {'log_path': '/Users/dhyan/aqi-data-platform/dbt/logs', 'printer_width': '80', 'log_format': 'default', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'invocation_command': 'dbt test --profiles-dir .', 'write_json': 'True', 'indirect_selection': 'eager', 'no_print': 'None', 'send_anonymous_usage_stats': 'True', 'empty': 'None', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'version_check': 'True', 'cache_selected_only': 'False', 'log_cache_events': 'False', 'debug': 'False', 'target_path': 'None', 'static_parser': 'True', 'profiles_dir': '.', 'warn_error': 'None', 'introspect': 'True', 'partial_parse': 'True', 'quiet': 'False'}
+[0m01:44:34.918759 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'a5a6b9c9-e2ed-479b-9f82-6b9c53f5407e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1094a5050>]}
+[0m01:44:34.944911 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'a5a6b9c9-e2ed-479b-9f82-6b9c53f5407e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1061a4c10>]}
+[0m01:44:34.945859 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m01:44:35.010006 [debug] [MainThread]: checksum: 14a228079bd6df63ba81633f9a3cf44ecfaa31056ac397c602753ec895dbf885, vars: {}, profile: , target: , version: 1.10.15
+[0m01:44:35.091162 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m01:44:35.091548 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m01:44:35.094577 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.aqi_data_platform.staging
+[0m01:44:35.116019 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'a5a6b9c9-e2ed-479b-9f82-6b9c53f5407e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109d43650>]}
+[0m01:44:35.161152 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/dhyan/aqi-data-platform/dbt/target/manifest.json
+[0m01:44:35.162461 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/dhyan/aqi-data-platform/dbt/target/semantic_manifest.json
+[0m01:44:35.178905 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'a5a6b9c9-e2ed-479b-9f82-6b9c53f5407e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a013dd0>]}
+[0m01:44:35.179347 [info ] [MainThread]: Found 5 models, 12 data tests, 3 sources, 478 macros
+[0m01:44:35.179570 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a5a6b9c9-e2ed-479b-9f82-6b9c53f5407e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109dd4310>]}
+[0m01:44:35.180930 [info ] [MainThread]: 
+[0m01:44:35.181143 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m01:44:35.181304 [info ] [MainThread]: 
+[0m01:44:35.181610 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m01:44:35.183713 [debug] [ThreadPool]: Acquiring new postgres connection 'list_neondb_public'
+[0m01:44:35.255531 [debug] [ThreadPool]: Using postgres connection "list_neondb_public"
+[0m01:44:35.255810 [debug] [ThreadPool]: On list_neondb_public: BEGIN
+[0m01:44:35.255990 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:44:35.826419 [debug] [ThreadPool]: SQL status: BEGIN in 0.570 seconds
+[0m01:44:35.828067 [debug] [ThreadPool]: Using postgres connection "list_neondb_public"
+[0m01:44:35.830654 [debug] [ThreadPool]: On list_neondb_public: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "list_neondb_public"} */
+select
+      'neondb' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'neondb' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'neondb' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+  
+[0m01:44:35.905795 [debug] [ThreadPool]: SQL status: SELECT 10 in 0.074 seconds
+[0m01:44:35.908349 [debug] [ThreadPool]: On list_neondb_public: ROLLBACK
+[0m01:44:35.980453 [debug] [ThreadPool]: On list_neondb_public: Close
+[0m01:44:35.991584 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:35.992314 [debug] [MainThread]: On master: BEGIN
+[0m01:44:35.992792 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m01:44:36.664699 [debug] [MainThread]: SQL status: BEGIN in 0.672 seconds
+[0m01:44:36.666025 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:36.666943 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m01:44:36.748555 [debug] [MainThread]: SQL status: SELECT 0 in 0.080 seconds
+[0m01:44:36.750637 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a5a6b9c9-e2ed-479b-9f82-6b9c53f5407e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1086192d0>]}
+[0m01:44:36.751938 [debug] [MainThread]: On master: ROLLBACK
+[0m01:44:36.828143 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:36.830746 [debug] [MainThread]: On master: BEGIN
+[0m01:44:36.993507 [debug] [MainThread]: SQL status: BEGIN in 0.161 seconds
+[0m01:44:36.994845 [debug] [MainThread]: On master: COMMIT
+[0m01:44:36.997673 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:36.998685 [debug] [MainThread]: On master: COMMIT
+[0m01:44:37.078534 [debug] [MainThread]: SQL status: COMMIT in 0.079 seconds
+[0m01:44:37.080386 [debug] [MainThread]: On master: Close
+[0m01:44:37.085996 [debug] [Thread-1 (]: Began running node test.aqi_data_platform.assert_non_negative_pm25
+[0m01:44:37.087102 [debug] [Thread-2 (]: Began running node test.aqi_data_platform.assert_unique_station_hour
+[0m01:44:37.087900 [debug] [Thread-3 (]: Began running node test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09
+[0m01:44:37.088527 [debug] [Thread-4 (]: Began running node test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba
+[0m01:44:37.089208 [info ] [Thread-1 (]: 1 of 12 START test assert_non_negative_pm25 .................................... [RUN]
+[0m01:44:37.089985 [info ] [Thread-2 (]: 2 of 12 START test assert_unique_station_hour .................................. [RUN]
+[0m01:44:37.090615 [info ] [Thread-3 (]: 3 of 12 START test not_null_gold_station_coverage_date ......................... [RUN]
+[0m01:44:37.091213 [info ] [Thread-4 (]: 4 of 12 START test not_null_gold_station_coverage_station_id ................... [RUN]
+[0m01:44:37.091909 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_neondb_public, now test.aqi_data_platform.assert_non_negative_pm25)
+[0m01:44:37.092748 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.aqi_data_platform.assert_unique_station_hour'
+[0m01:44:37.093585 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09'
+[0m01:44:37.094392 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba'
+[0m01:44:37.095049 [debug] [Thread-1 (]: Began compiling node test.aqi_data_platform.assert_non_negative_pm25
+[0m01:44:37.095652 [debug] [Thread-2 (]: Began compiling node test.aqi_data_platform.assert_unique_station_hour
+[0m01:44:37.096180 [debug] [Thread-3 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09
+[0m01:44:37.096411 [debug] [Thread-4 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba
+[0m01:44:37.100423 [debug] [Thread-1 (]: Writing injected SQL for node "test.aqi_data_platform.assert_non_negative_pm25"
+[0m01:44:37.101776 [debug] [Thread-2 (]: Writing injected SQL for node "test.aqi_data_platform.assert_unique_station_hour"
+[0m01:44:37.111267 [debug] [Thread-3 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"
+[0m01:44:37.115739 [debug] [Thread-4 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"
+[0m01:44:37.116925 [debug] [Thread-1 (]: Began executing node test.aqi_data_platform.assert_non_negative_pm25
+[0m01:44:37.117333 [debug] [Thread-2 (]: Began executing node test.aqi_data_platform.assert_unique_station_hour
+[0m01:44:37.117706 [debug] [Thread-3 (]: Began executing node test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09
+[0m01:44:37.118042 [debug] [Thread-4 (]: Began executing node test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba
+[0m01:44:37.133713 [debug] [Thread-1 (]: Writing runtime sql for node "test.aqi_data_platform.assert_non_negative_pm25"
+[0m01:44:37.137410 [debug] [Thread-2 (]: Writing runtime sql for node "test.aqi_data_platform.assert_unique_station_hour"
+[0m01:44:37.139513 [debug] [Thread-3 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"
+[0m01:44:37.141546 [debug] [Thread-4 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"
+[0m01:44:37.142321 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.assert_unique_station_hour"
+[0m01:44:37.142656 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.assert_non_negative_pm25"
+[0m01:44:37.142918 [debug] [Thread-2 (]: On test.aqi_data_platform.assert_unique_station_hour: BEGIN
+[0m01:44:37.143175 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"
+[0m01:44:37.143434 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"
+[0m01:44:37.143703 [debug] [Thread-1 (]: On test.aqi_data_platform.assert_non_negative_pm25: BEGIN
+[0m01:44:37.143966 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m01:44:37.144241 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09: BEGIN
+[0m01:44:37.144497 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba: BEGIN
+[0m01:44:37.144743 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m01:44:37.145091 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m01:44:37.145394 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m01:44:37.705834 [debug] [Thread-2 (]: SQL status: BEGIN in 0.561 seconds
+[0m01:44:37.707786 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.assert_unique_station_hour"
+[0m01:44:37.709140 [debug] [Thread-2 (]: On test.aqi_data_platform.assert_unique_station_hour: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.assert_unique_station_hour"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  SELECT
+    station_id,
+    hour,
+    COUNT(*) AS row_count
+FROM "neondb"."public"."gold_station_hourly_pm25"
+GROUP BY
+    station_id,
+    hour
+HAVING COUNT(*) > 1
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:37.725425 [debug] [Thread-3 (]: SQL status: BEGIN in 0.580 seconds
+[0m01:44:37.726448 [debug] [Thread-1 (]: SQL status: BEGIN in 0.582 seconds
+[0m01:44:37.727289 [debug] [Thread-4 (]: SQL status: BEGIN in 0.582 seconds
+[0m01:44:37.728485 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"
+[0m01:44:37.730640 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.assert_non_negative_pm25"
+[0m01:44:37.731547 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"
+[0m01:44:37.732306 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select date
+from "neondb"."public"."gold_station_coverage"
+where date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:37.732938 [debug] [Thread-1 (]: On test.aqi_data_platform.assert_non_negative_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.assert_non_negative_pm25"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  SELECT *
+FROM "neondb"."public"."gold_station_hourly_pm25"
+WHERE pm25_mean < 0
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:37.733535 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select station_id
+from "neondb"."public"."gold_station_coverage"
+where station_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:37.783284 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.073 seconds
+[0m01:44:37.791008 [debug] [Thread-2 (]: On test.aqi_data_platform.assert_unique_station_hour: ROLLBACK
+[0m01:44:37.805750 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.071 seconds
+[0m01:44:37.806697 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.072 seconds
+[0m01:44:37.807407 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.073 seconds
+[0m01:44:37.810063 [debug] [Thread-1 (]: On test.aqi_data_platform.assert_non_negative_pm25: ROLLBACK
+[0m01:44:37.812809 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba: ROLLBACK
+[0m01:44:37.814762 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09: ROLLBACK
+[0m01:44:37.855613 [debug] [Thread-2 (]: On test.aqi_data_platform.assert_unique_station_hour: Close
+[0m01:44:37.857785 [info ] [Thread-2 (]: 2 of 12 PASS assert_unique_station_hour ........................................ [[32mPASS[0m in 0.76s]
+[0m01:44:37.859149 [debug] [Thread-2 (]: Finished running node test.aqi_data_platform.assert_unique_station_hour
+[0m01:44:37.859944 [debug] [Thread-2 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d
+[0m01:44:37.860881 [info ] [Thread-2 (]: 5 of 12 START test not_null_gold_station_hourly_pm25_hour ...................... [RUN]
+[0m01:44:37.861823 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.assert_unique_station_hour, now test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d)
+[0m01:44:37.862529 [debug] [Thread-2 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d
+[0m01:44:37.869319 [debug] [Thread-2 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"
+[0m01:44:37.870518 [debug] [Thread-2 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d
+[0m01:44:37.873978 [debug] [Thread-2 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"
+[0m01:44:37.875240 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"
+[0m01:44:37.875772 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d: BEGIN
+[0m01:44:37.876219 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m01:44:37.885240 [debug] [Thread-1 (]: On test.aqi_data_platform.assert_non_negative_pm25: Close
+[0m01:44:37.885788 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09: Close
+[0m01:44:37.886216 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba: Close
+[0m01:44:37.887135 [info ] [Thread-1 (]: 1 of 12 PASS assert_non_negative_pm25 .......................................... [[32mPASS[0m in 0.80s]
+[0m01:44:37.887697 [info ] [Thread-3 (]: 3 of 12 PASS not_null_gold_station_coverage_date ............................... [[32mPASS[0m in 0.79s]
+[0m01:44:37.888992 [debug] [Thread-1 (]: Finished running node test.aqi_data_platform.assert_non_negative_pm25
+[0m01:44:37.888201 [info ] [Thread-4 (]: 4 of 12 PASS not_null_gold_station_coverage_station_id ......................... [[32mPASS[0m in 0.79s]
+[0m01:44:37.889667 [debug] [Thread-3 (]: Finished running node test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09
+[0m01:44:37.890127 [debug] [Thread-1 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be
+[0m01:44:37.890705 [debug] [Thread-4 (]: Finished running node test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba
+[0m01:44:37.891136 [debug] [Thread-3 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7
+[0m01:44:37.891566 [info ] [Thread-1 (]: 6 of 12 START test not_null_gold_station_hourly_pm25_pm25_mean ................. [RUN]
+[0m01:44:37.891996 [debug] [Thread-4 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27
+[0m01:44:37.892414 [info ] [Thread-3 (]: 7 of 12 START test not_null_gold_station_hourly_pm25_station_id ................ [RUN]
+[0m01:44:37.892873 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.assert_non_negative_pm25, now test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be)
+[0m01:44:37.893275 [info ] [Thread-4 (]: 8 of 12 START test not_null_gold_station_hourly_weather_hour ................... [RUN]
+[0m01:44:37.893682 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09, now test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7)
+[0m01:44:37.894054 [debug] [Thread-1 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be
+[0m01:44:37.894431 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba, now test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27)
+[0m01:44:37.894805 [debug] [Thread-3 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7
+[0m01:44:37.899418 [debug] [Thread-1 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"
+[0m01:44:37.899935 [debug] [Thread-4 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27
+[0m01:44:37.903465 [debug] [Thread-3 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"
+[0m01:44:37.907137 [debug] [Thread-4 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"
+[0m01:44:37.908016 [debug] [Thread-1 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be
+[0m01:44:37.908349 [debug] [Thread-4 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27
+[0m01:44:37.908674 [debug] [Thread-3 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7
+[0m01:44:37.911138 [debug] [Thread-1 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"
+[0m01:44:37.913335 [debug] [Thread-4 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"
+[0m01:44:37.916691 [debug] [Thread-3 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"
+[0m01:44:37.917587 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"
+[0m01:44:37.917914 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"
+[0m01:44:37.918222 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27: BEGIN
+[0m01:44:37.918521 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"
+[0m01:44:37.918803 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be: BEGIN
+[0m01:44:37.919082 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m01:44:37.919355 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7: BEGIN
+[0m01:44:37.919629 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m01:44:37.919981 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m01:44:38.430310 [debug] [Thread-2 (]: SQL status: BEGIN in 0.554 seconds
+[0m01:44:38.431981 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"
+[0m01:44:38.432564 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select hour
+from "neondb"."public"."gold_station_hourly_pm25"
+where hour is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:38.486309 [debug] [Thread-1 (]: SQL status: BEGIN in 0.566 seconds
+[0m01:44:38.487295 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"
+[0m01:44:38.488064 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select pm25_mean
+from "neondb"."public"."gold_station_hourly_pm25"
+where pm25_mean is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:38.496945 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.064 seconds
+[0m01:44:38.499805 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d: ROLLBACK
+[0m01:44:38.564188 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d: Close
+[0m01:44:38.565241 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.076 seconds
+[0m01:44:38.567571 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be: ROLLBACK
+[0m01:44:38.568355 [info ] [Thread-2 (]: 5 of 12 PASS not_null_gold_station_hourly_pm25_hour ............................ [[32mPASS[0m in 0.71s]
+[0m01:44:38.569400 [debug] [Thread-2 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d
+[0m01:44:38.569958 [debug] [Thread-2 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325
+[0m01:44:38.570517 [info ] [Thread-2 (]: 9 of 12 START test not_null_gold_station_hourly_weather_station_id ............. [RUN]
+[0m01:44:38.571123 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d, now test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325)
+[0m01:44:38.571695 [debug] [Thread-2 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325
+[0m01:44:38.577768 [debug] [Thread-2 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"
+[0m01:44:38.579007 [debug] [Thread-2 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325
+[0m01:44:38.582275 [debug] [Thread-2 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"
+[0m01:44:38.582766 [debug] [Thread-4 (]: SQL status: BEGIN in 0.664 seconds
+[0m01:44:38.583203 [debug] [Thread-3 (]: SQL status: BEGIN in 0.663 seconds
+[0m01:44:38.583811 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"
+[0m01:44:38.584375 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"
+[0m01:44:38.584851 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"
+[0m01:44:38.585315 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select hour
+from "neondb"."public"."gold_station_hourly_weather"
+where hour is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:38.585805 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select station_id
+from "neondb"."public"."gold_station_hourly_pm25"
+where station_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:38.586265 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325: BEGIN
+[0m01:44:38.586848 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m01:44:38.631231 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be: Close
+[0m01:44:38.632357 [info ] [Thread-1 (]: 6 of 12 PASS not_null_gold_station_hourly_pm25_pm25_mean ....................... [[32mPASS[0m in 0.74s]
+[0m01:44:38.633139 [debug] [Thread-1 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be
+[0m01:44:38.633704 [debug] [Thread-1 (]: Began running node test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef
+[0m01:44:38.634349 [info ] [Thread-1 (]: 10 of 12 START test not_null_gold_station_metadata_station_id .................. [RUN]
+[0m01:44:38.635066 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be, now test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef)
+[0m01:44:38.635634 [debug] [Thread-1 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef
+[0m01:44:38.641590 [debug] [Thread-1 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"
+[0m01:44:38.644176 [debug] [Thread-1 (]: Began executing node test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef
+[0m01:44:38.647388 [debug] [Thread-1 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"
+[0m01:44:38.648526 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"
+[0m01:44:38.648972 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef: BEGIN
+[0m01:44:38.649365 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m01:44:38.668172 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.081 seconds
+[0m01:44:38.668684 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.082 seconds
+[0m01:44:38.670631 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27: ROLLBACK
+[0m01:44:38.672046 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7: ROLLBACK
+[0m01:44:38.742751 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7: Close
+[0m01:44:38.743960 [info ] [Thread-3 (]: 7 of 12 PASS not_null_gold_station_hourly_pm25_station_id ...................... [[32mPASS[0m in 0.85s]
+[0m01:44:38.745023 [debug] [Thread-3 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7
+[0m01:44:38.745728 [debug] [Thread-3 (]: Began running node test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d
+[0m01:44:38.746475 [info ] [Thread-3 (]: 11 of 12 START test relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_  [RUN]
+[0m01:44:38.747230 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7, now test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d)
+[0m01:44:38.747820 [debug] [Thread-3 (]: Began compiling node test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d
+[0m01:44:38.758467 [debug] [Thread-3 (]: Writing injected SQL for node "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"
+[0m01:44:38.758956 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27: Close
+[0m01:44:38.759974 [info ] [Thread-4 (]: 8 of 12 PASS not_null_gold_station_hourly_weather_hour ......................... [[32mPASS[0m in 0.87s]
+[0m01:44:38.760549 [debug] [Thread-3 (]: Began executing node test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d
+[0m01:44:38.761122 [debug] [Thread-4 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27
+[0m01:44:38.764389 [debug] [Thread-3 (]: Writing runtime sql for node "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"
+[0m01:44:38.764875 [debug] [Thread-4 (]: Began running node test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c
+[0m01:44:38.765426 [info ] [Thread-4 (]: 12 of 12 START test unique_gold_station_metadata_station_id .................... [RUN]
+[0m01:44:38.765915 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27, now test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c)
+[0m01:44:38.766290 [debug] [Thread-4 (]: Began compiling node test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c
+[0m01:44:38.766708 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"
+[0m01:44:38.772838 [debug] [Thread-4 (]: Writing injected SQL for node "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"
+[0m01:44:38.773315 [debug] [Thread-3 (]: On test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d: BEGIN
+[0m01:44:38.773790 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m01:44:38.774418 [debug] [Thread-4 (]: Began executing node test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c
+[0m01:44:38.776709 [debug] [Thread-4 (]: Writing runtime sql for node "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"
+[0m01:44:38.777187 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"
+[0m01:44:38.777496 [debug] [Thread-4 (]: On test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c: BEGIN
+[0m01:44:38.777770 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m01:44:39.190270 [debug] [Thread-1 (]: SQL status: BEGIN in 0.541 seconds
+[0m01:44:39.191460 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"
+[0m01:44:39.192286 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select station_id
+from "neondb"."public"."gold_station_metadata"
+where station_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:39.230307 [debug] [Thread-2 (]: SQL status: BEGIN in 0.643 seconds
+[0m01:44:39.231359 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"
+[0m01:44:39.232475 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select station_id
+from "neondb"."public"."gold_station_hourly_weather"
+where station_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:39.259935 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.067 seconds
+[0m01:44:39.262481 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef: ROLLBACK
+[0m01:44:39.310872 [debug] [Thread-3 (]: SQL status: BEGIN in 0.537 seconds
+[0m01:44:39.313054 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"
+[0m01:44:39.314303 [debug] [Thread-3 (]: On test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select station_id as from_field
+    from "neondb"."public"."gold_station_hourly_pm25"
+    where station_id is not null
+),
+
+parent as (
+    select station_id as to_field
+    from "neondb"."public"."gold_station_metadata"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:39.326160 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef: Close
+[0m01:44:39.327183 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.094 seconds
+[0m01:44:39.328522 [debug] [Thread-4 (]: SQL status: BEGIN in 0.550 seconds
+[0m01:44:39.331583 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325: ROLLBACK
+[0m01:44:39.332701 [info ] [Thread-1 (]: 10 of 12 PASS not_null_gold_station_metadata_station_id ........................ [[32mPASS[0m in 0.70s]
+[0m01:44:39.333407 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"
+[0m01:44:39.334285 [debug] [Thread-1 (]: Finished running node test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef
+[0m01:44:39.334937 [debug] [Thread-4 (]: On test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    station_id as unique_field,
+    count(*) as n_records
+
+from "neondb"."public"."gold_station_metadata"
+where station_id is not null
+group by station_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:44:39.386986 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.072 seconds
+[0m01:44:39.388105 [debug] [Thread-3 (]: On test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d: ROLLBACK
+[0m01:44:39.407074 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.071 seconds
+[0m01:44:39.407746 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325: Close
+[0m01:44:39.409619 [debug] [Thread-4 (]: On test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c: ROLLBACK
+[0m01:44:39.410700 [info ] [Thread-2 (]: 9 of 12 PASS not_null_gold_station_hourly_weather_station_id ................... [[32mPASS[0m in 0.84s]
+[0m01:44:39.411493 [debug] [Thread-2 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325
+[0m01:44:39.456270 [debug] [Thread-3 (]: On test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d: Close
+[0m01:44:39.458746 [info ] [Thread-3 (]: 11 of 12 PASS relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_  [[32mPASS[0m in 0.71s]
+[0m01:44:39.459844 [debug] [Thread-3 (]: Finished running node test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d
+[0m01:44:39.475334 [debug] [Thread-4 (]: On test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c: Close
+[0m01:44:39.477068 [info ] [Thread-4 (]: 12 of 12 PASS unique_gold_station_metadata_station_id .......................... [[32mPASS[0m in 0.71s]
+[0m01:44:39.478614 [debug] [Thread-4 (]: Finished running node test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c
+[0m01:44:39.480849 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:39.481475 [debug] [MainThread]: On master: BEGIN
+[0m01:44:39.481943 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m01:44:40.147961 [debug] [MainThread]: SQL status: BEGIN in 0.666 seconds
+[0m01:44:40.149347 [debug] [MainThread]: On master: COMMIT
+[0m01:44:40.149977 [debug] [MainThread]: Using postgres connection "master"
+[0m01:44:40.150559 [debug] [MainThread]: On master: COMMIT
+[0m01:44:40.232893 [debug] [MainThread]: SQL status: COMMIT in 0.082 seconds
+[0m01:44:40.233693 [debug] [MainThread]: On master: Close
+[0m01:44:40.234577 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m01:44:40.235036 [debug] [MainThread]: Connection 'test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef' was properly closed.
+[0m01:44:40.235469 [debug] [MainThread]: Connection 'test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325' was properly closed.
+[0m01:44:40.236094 [debug] [MainThread]: Connection 'test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d' was properly closed.
+[0m01:44:40.236701 [debug] [MainThread]: Connection 'test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c' was properly closed.
+[0m01:44:40.237388 [info ] [MainThread]: 
+[0m01:44:40.239414 [info ] [MainThread]: Finished running 12 data tests in 0 hours 0 minutes and 5.06 seconds (5.06s).
+[0m01:44:40.243089 [debug] [MainThread]: Command end result
+[0m01:44:40.271937 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/dhyan/aqi-data-platform/dbt/target/manifest.json
+[0m01:44:40.273513 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/dhyan/aqi-data-platform/dbt/target/semantic_manifest.json
+[0m01:44:40.278726 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/dhyan/aqi-data-platform/dbt/target/run_results.json
+[0m01:44:40.279071 [info ] [MainThread]: 
+[0m01:44:40.279335 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m01:44:40.279543 [info ] [MainThread]: 
+[0m01:44:40.279811 [info ] [MainThread]: Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
+[0m01:44:40.282150 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 5.4875503, "process_in_blocks": "0", "process_kernel_time": 0.260894, "process_mem_max_rss": "131203072", "process_out_blocks": "0", "process_user_time": 1.456109}
+[0m01:44:40.282572 [debug] [MainThread]: Command `dbt test` succeeded at 01:44:40.282511 after 5.49 seconds
+[0m01:44:40.282851 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d8ffd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108c22090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104a39a50>]}
+[0m01:44:40.283123 [debug] [MainThread]: Flushing usage events
+[0m01:44:41.456744 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:48:09.256776 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10993be50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1099c6250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1099c7250>]}
+
+
+============================== 01:48:09.259796 | 23c0292a-a30c-49bd-a4e0-6d80cf5f7858 ==============================
+[0m01:48:09.259796 [info ] [MainThread]: Running with dbt=1.10.15
+[0m01:48:09.260233 [debug] [MainThread]: running dbt with arguments {'fail_fast': 'False', 'log_cache_events': 'False', 'indirect_selection': 'eager', 'quiet': 'False', 'log_path': '/Users/dhyan/aqi-data-platform/dbt/logs', 'profiles_dir': '.', 'log_format': 'default', 'partial_parse': 'True', 'write_json': 'True', 'printer_width': '80', 'debug': 'False', 'use_experimental_parser': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'warn_error': 'None', 'no_print': 'None', 'empty': 'False', 'introspect': 'True', 'target_path': 'None', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'version_check': 'True', 'cache_selected_only': 'False', 'invocation_command': 'dbt run --profiles-dir .', 'static_parser': 'True'}
+[0m01:48:09.379623 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10993b410>]}
+[0m01:48:09.405852 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106dd8fd0>]}
+[0m01:48:09.406458 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m01:48:09.471866 [debug] [MainThread]: checksum: 14a228079bd6df63ba81633f9a3cf44ecfaa31056ac397c602753ec895dbf885, vars: {}, profile: , target: , version: 1.10.15
+[0m01:48:09.542478 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m01:48:09.542745 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m01:48:09.545818 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.aqi_data_platform.staging
+[0m01:48:09.567324 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a0f9250>]}
+[0m01:48:09.613649 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/dhyan/aqi-data-platform/dbt/target/manifest.json
+[0m01:48:09.615210 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/dhyan/aqi-data-platform/dbt/target/semantic_manifest.json
+[0m01:48:09.628197 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a8b2b50>]}
+[0m01:48:09.628586 [info ] [MainThread]: Found 5 models, 12 data tests, 3 sources, 478 macros
+[0m01:48:09.628790 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1099a5010>]}
+[0m01:48:09.629912 [info ] [MainThread]: 
+[0m01:48:09.630114 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m01:48:09.630275 [info ] [MainThread]: 
+[0m01:48:09.630550 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m01:48:09.632455 [debug] [ThreadPool]: Acquiring new postgres connection 'list_neondb'
+[0m01:48:09.692627 [debug] [ThreadPool]: Using postgres connection "list_neondb"
+[0m01:48:09.692893 [debug] [ThreadPool]: On list_neondb: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "list_neondb"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m01:48:09.693062 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:48:10.355087 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.662 seconds
+[0m01:48:10.358506 [debug] [ThreadPool]: On list_neondb: Close
+[0m01:48:10.361362 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_neondb, now list_neondb_public)
+[0m01:48:10.370615 [debug] [ThreadPool]: Using postgres connection "list_neondb_public"
+[0m01:48:10.371321 [debug] [ThreadPool]: On list_neondb_public: BEGIN
+[0m01:48:10.371792 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m01:48:10.941258 [debug] [ThreadPool]: SQL status: BEGIN in 0.569 seconds
+[0m01:48:10.943426 [debug] [ThreadPool]: Using postgres connection "list_neondb_public"
+[0m01:48:10.944589 [debug] [ThreadPool]: On list_neondb_public: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "list_neondb_public"} */
+select
+      'neondb' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'neondb' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'neondb' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+  
+[0m01:48:11.022281 [debug] [ThreadPool]: SQL status: SELECT 11 in 0.076 seconds
+[0m01:48:11.027691 [debug] [ThreadPool]: On list_neondb_public: ROLLBACK
+[0m01:48:11.096044 [debug] [ThreadPool]: On list_neondb_public: Close
+[0m01:48:11.109036 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:11.109720 [debug] [MainThread]: On master: BEGIN
+[0m01:48:11.110303 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m01:48:11.680726 [debug] [MainThread]: SQL status: BEGIN in 0.570 seconds
+[0m01:48:11.682038 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:11.682751 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m01:48:11.760696 [debug] [MainThread]: SQL status: SELECT 0 in 0.076 seconds
+[0m01:48:11.764056 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10926d150>]}
+[0m01:48:11.765418 [debug] [MainThread]: On master: ROLLBACK
+[0m01:48:11.835908 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:11.837599 [debug] [MainThread]: On master: BEGIN
+[0m01:48:11.976105 [debug] [MainThread]: SQL status: BEGIN in 0.137 seconds
+[0m01:48:11.977760 [debug] [MainThread]: On master: COMMIT
+[0m01:48:11.978871 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:11.980126 [debug] [MainThread]: On master: COMMIT
+[0m01:48:12.051116 [debug] [MainThread]: SQL status: COMMIT in 0.070 seconds
+[0m01:48:12.052531 [debug] [MainThread]: On master: Close
+[0m01:48:12.059920 [debug] [Thread-1 (]: Began running node model.aqi_data_platform.gold_station_hourly_pm25
+[0m01:48:12.060672 [debug] [Thread-2 (]: Began running node model.aqi_data_platform.gold_station_hourly_weather
+[0m01:48:12.061338 [debug] [Thread-3 (]: Began running node model.aqi_data_platform.gold_station_metadata
+[0m01:48:12.062245 [info ] [Thread-1 (]: 1 of 5 START sql table model public.gold_station_hourly_pm25 ................... [RUN]
+[0m01:48:12.063170 [info ] [Thread-2 (]: 2 of 5 START sql table model public.gold_station_hourly_weather ................ [RUN]
+[0m01:48:12.064066 [info ] [Thread-3 (]: 3 of 5 START sql table model public.gold_station_metadata ...................... [RUN]
+[0m01:48:12.065002 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_neondb_public, now model.aqi_data_platform.gold_station_hourly_pm25)
+[0m01:48:12.065758 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.aqi_data_platform.gold_station_hourly_weather'
+[0m01:48:12.066467 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.aqi_data_platform.gold_station_metadata'
+[0m01:48:12.067011 [debug] [Thread-1 (]: Began compiling node model.aqi_data_platform.gold_station_hourly_pm25
+[0m01:48:12.067578 [debug] [Thread-2 (]: Began compiling node model.aqi_data_platform.gold_station_hourly_weather
+[0m01:48:12.068102 [debug] [Thread-3 (]: Began compiling node model.aqi_data_platform.gold_station_metadata
+[0m01:48:12.079632 [debug] [Thread-1 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:48:12.083135 [debug] [Thread-2 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:48:12.085958 [debug] [Thread-3 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_metadata"
+[0m01:48:12.087274 [debug] [Thread-2 (]: Began executing node model.aqi_data_platform.gold_station_hourly_weather
+[0m01:48:12.087801 [debug] [Thread-1 (]: Began executing node model.aqi_data_platform.gold_station_hourly_pm25
+[0m01:48:12.088275 [debug] [Thread-3 (]: Began executing node model.aqi_data_platform.gold_station_metadata
+[0m01:48:12.118047 [debug] [Thread-2 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:48:12.120851 [debug] [Thread-1 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:48:12.123215 [debug] [Thread-3 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_metadata"
+[0m01:48:12.124098 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:48:12.124402 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:48:12.124671 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:48:12.124948 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: BEGIN
+[0m01:48:12.125206 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: BEGIN
+[0m01:48:12.125449 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: BEGIN
+[0m01:48:12.125687 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m01:48:12.125918 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m01:48:12.126150 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m01:48:12.675453 [debug] [Thread-3 (]: SQL status: BEGIN in 0.549 seconds
+[0m01:48:12.677270 [debug] [Thread-2 (]: SQL status: BEGIN in 0.551 seconds
+[0m01:48:12.678655 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:48:12.679562 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:48:12.680571 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_metadata"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_metadata__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+SELECT
+    id AS station_id,
+    name AS station_name,
+    locality,
+    country_name,
+    latitude,
+    longitude,
+    is_monitor
+FROM "neondb"."public"."locations"
+  );
+  
+[0m01:48:12.681472 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_weather"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_hourly_weather__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+WITH ranked_weather AS (
+    SELECT
+        station_id,
+        DATE_TRUNC('hour', observed_at) AS hour,
+        temperature_2m,
+        relative_humidity_2m,
+        wind_speed_10m,
+        wind_direction_10m,
+        precipitation,
+        surface_pressure,
+        ROW_NUMBER() OVER (
+            PARTITION BY station_id, DATE_TRUNC('hour', observed_at)
+            ORDER BY observed_at DESC, ingested_at DESC
+        ) AS row_num
+    FROM "neondb"."public"."silver_weather_observations"
+    WHERE quality_flag = 'valid'
+)
+
+SELECT
+    station_id,
+    hour,
+    temperature_2m AS temperature,
+    relative_humidity_2m AS relative_humidity,
+    wind_speed_10m AS wind_speed,
+    wind_direction_10m AS wind_direction,
+    precipitation,
+    surface_pressure
+FROM ranked_weather
+WHERE row_num = 1
+  );
+  
+[0m01:48:12.755783 [debug] [Thread-3 (]: SQL status: SELECT 788 in 0.073 seconds
+[0m01:48:12.772512 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:48:12.773151 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_metadata"} */
+alter table "neondb"."public"."gold_station_metadata" rename to "gold_station_metadata__dbt_backup"
+[0m01:48:12.775692 [debug] [Thread-2 (]: SQL status: SELECT 18720 in 0.093 seconds
+[0m01:48:12.782919 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:48:12.783496 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_weather"} */
+alter table "neondb"."public"."gold_station_hourly_weather" rename to "gold_station_hourly_weather__dbt_backup"
+[0m01:48:12.814288 [debug] [Thread-1 (]: SQL status: BEGIN in 0.688 seconds
+[0m01:48:12.814866 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:48:12.815222 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_pm25"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_hourly_pm25__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+SELECT
+    station_id,
+    DATE_TRUNC('hour', observed_at) AS hour,
+    AVG(value) AS pm25_mean,
+    MIN(value) AS pm25_min,
+    MAX(value) AS pm25_max,
+    COUNT(*) AS measurement_count,
+    FALSE AS missing_flag
+FROM "neondb"."public"."silver_air_quality_measurements"
+WHERE quality_flag = 'valid'
+  AND LOWER(pollutant) = 'pm25'
+  AND observed_at <= CURRENT_TIMESTAMP
+GROUP BY
+    station_id,
+    DATE_TRUNC('hour', observed_at)
+  );
+  
+[0m01:48:12.842686 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.069 seconds
+[0m01:48:12.849774 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:48:12.850199 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_metadata"} */
+alter table "neondb"."public"."gold_station_metadata__dbt_tmp" rename to "gold_station_metadata"
+[0m01:48:12.855189 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.071 seconds
+[0m01:48:12.857225 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:48:12.857468 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_weather"} */
+alter table "neondb"."public"."gold_station_hourly_weather__dbt_tmp" rename to "gold_station_hourly_weather"
+[0m01:48:12.914824 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.064 seconds
+[0m01:48:12.915931 [debug] [Thread-1 (]: SQL status: SELECT 12582 in 0.100 seconds
+[0m01:48:12.916661 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.059 seconds
+[0m01:48:12.940149 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: COMMIT
+[0m01:48:12.944374 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:48:12.946026 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: COMMIT
+[0m01:48:12.946446 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:48:12.946858 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_pm25"} */
+alter table "neondb"."public"."gold_station_hourly_pm25" rename to "gold_station_hourly_pm25__dbt_backup"
+[0m01:48:12.947203 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:48:12.947480 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: COMMIT
+[0m01:48:12.947852 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: COMMIT
+[0m01:48:13.015131 [debug] [Thread-2 (]: SQL status: COMMIT in 0.067 seconds
+[0m01:48:13.015762 [debug] [Thread-3 (]: SQL status: COMMIT in 0.067 seconds
+[0m01:48:13.025118 [debug] [Thread-2 (]: Applying DROP to: "neondb"."public"."gold_station_hourly_weather__dbt_backup"
+[0m01:48:13.028404 [debug] [Thread-3 (]: Applying DROP to: "neondb"."public"."gold_station_metadata__dbt_backup"
+[0m01:48:13.034057 [debug] [Thread-2 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_weather"
+[0m01:48:13.034564 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.087 seconds
+[0m01:48:13.035617 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_metadata"
+[0m01:48:13.036132 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_weather"} */
+drop table if exists "neondb"."public"."gold_station_hourly_weather__dbt_backup" cascade
+[0m01:48:13.039514 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:48:13.039973 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_metadata"} */
+drop table if exists "neondb"."public"."gold_station_metadata__dbt_backup" cascade
+[0m01:48:13.040494 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_pm25"} */
+alter table "neondb"."public"."gold_station_hourly_pm25__dbt_tmp" rename to "gold_station_hourly_pm25"
+[0m01:48:13.118542 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.077 seconds
+[0m01:48:13.119576 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.079 seconds
+[0m01:48:13.120237 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.079 seconds
+[0m01:48:13.124688 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_metadata: Close
+[0m01:48:13.126517 [debug] [Thread-2 (]: On model.aqi_data_platform.gold_station_hourly_weather: Close
+[0m01:48:13.128810 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: COMMIT
+[0m01:48:13.129647 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:48:13.133125 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: COMMIT
+[0m01:48:13.134750 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10afdce50>]}
+[0m01:48:13.135208 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10aedbdd0>]}
+[0m01:48:13.136009 [info ] [Thread-3 (]: 3 of 5 OK created sql table model public.gold_station_metadata ................. [[32mSELECT 788[0m in 1.06s]
+[0m01:48:13.136819 [info ] [Thread-2 (]: 2 of 5 OK created sql table model public.gold_station_hourly_weather ........... [[32mSELECT 18720[0m in 1.06s]
+[0m01:48:13.137563 [debug] [Thread-3 (]: Finished running node model.aqi_data_platform.gold_station_metadata
+[0m01:48:13.138224 [debug] [Thread-2 (]: Finished running node model.aqi_data_platform.gold_station_hourly_weather
+[0m01:48:13.214864 [debug] [Thread-1 (]: SQL status: COMMIT in 0.081 seconds
+[0m01:48:13.219628 [debug] [Thread-1 (]: Applying DROP to: "neondb"."public"."gold_station_hourly_pm25__dbt_backup"
+[0m01:48:13.220884 [debug] [Thread-1 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_pm25"
+[0m01:48:13.221454 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_pm25"} */
+drop table if exists "neondb"."public"."gold_station_hourly_pm25__dbt_backup" cascade
+[0m01:48:13.300372 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.078 seconds
+[0m01:48:13.302387 [debug] [Thread-1 (]: On model.aqi_data_platform.gold_station_hourly_pm25: Close
+[0m01:48:13.303399 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10aed9250>]}
+[0m01:48:13.304320 [info ] [Thread-1 (]: 1 of 5 OK created sql table model public.gold_station_hourly_pm25 .............. [[32mSELECT 12582[0m in 1.24s]
+[0m01:48:13.305114 [debug] [Thread-1 (]: Finished running node model.aqi_data_platform.gold_station_hourly_pm25
+[0m01:48:13.306240 [debug] [Thread-4 (]: Began running node model.aqi_data_platform.gold_station_coverage
+[0m01:48:13.306856 [debug] [Thread-3 (]: Began running node model.aqi_data_platform.gold_station_hourly_environment
+[0m01:48:13.307637 [info ] [Thread-4 (]: 4 of 5 START sql table model public.gold_station_coverage ...................... [RUN]
+[0m01:48:13.308402 [info ] [Thread-3 (]: 5 of 5 START sql table model public.gold_station_hourly_environment ............ [RUN]
+[0m01:48:13.309109 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.aqi_data_platform.gold_station_coverage'
+[0m01:48:13.309617 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.aqi_data_platform.gold_station_metadata, now model.aqi_data_platform.gold_station_hourly_environment)
+[0m01:48:13.310158 [debug] [Thread-4 (]: Began compiling node model.aqi_data_platform.gold_station_coverage
+[0m01:48:13.310746 [debug] [Thread-3 (]: Began compiling node model.aqi_data_platform.gold_station_hourly_environment
+[0m01:48:13.314612 [debug] [Thread-4 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_coverage"
+[0m01:48:13.318271 [debug] [Thread-3 (]: Writing injected SQL for node "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:48:13.319412 [debug] [Thread-4 (]: Began executing node model.aqi_data_platform.gold_station_coverage
+[0m01:48:13.319890 [debug] [Thread-3 (]: Began executing node model.aqi_data_platform.gold_station_hourly_environment
+[0m01:48:13.326259 [debug] [Thread-4 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_coverage"
+[0m01:48:13.329930 [debug] [Thread-3 (]: Writing runtime sql for node "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:48:13.330694 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:48:13.331077 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: BEGIN
+[0m01:48:13.331433 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:48:13.331784 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m01:48:13.332130 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: BEGIN
+[0m01:48:13.332611 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m01:48:13.910693 [debug] [Thread-3 (]: SQL status: BEGIN in 0.578 seconds
+[0m01:48:13.912208 [debug] [Thread-4 (]: SQL status: BEGIN in 0.580 seconds
+[0m01:48:13.913680 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:48:13.914765 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:48:13.915598 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_environment"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_hourly_environment__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+SELECT
+    pm.station_id,
+    pm.hour,
+
+    pm.pm25_mean,
+    pm.pm25_min,
+    pm.pm25_max,
+    pm.measurement_count,
+    pm.missing_flag,
+
+    weather.temperature,
+    weather.relative_humidity,
+    weather.wind_speed,
+    weather.wind_direction,
+    weather.precipitation,
+    weather.surface_pressure
+
+FROM "neondb"."public"."gold_station_hourly_pm25" AS pm
+
+LEFT JOIN "neondb"."public"."gold_station_hourly_weather" AS weather
+    ON pm.station_id = weather.station_id
+   AND pm.hour = weather.hour
+  );
+  
+[0m01:48:13.916370 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_coverage"} */
+
+  
+    
+
+  create  table "neondb"."public"."gold_station_coverage__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+SELECT
+    station_id,
+    DATE(hour) AS date,
+    24 AS expected_hours,
+    COUNT(DISTINCT hour) AS observed_hours,
+
+    ROUND(
+        COUNT(DISTINCT hour) * 100.0 / 24.0,
+        2
+    ) AS coverage_percentage
+
+FROM "neondb"."public"."gold_station_hourly_pm25"
+
+GROUP BY
+    station_id,
+    DATE(hour)
+  );
+  
+[0m01:48:14.003005 [debug] [Thread-3 (]: SQL status: SELECT 12582 in 0.085 seconds
+[0m01:48:14.004443 [debug] [Thread-4 (]: SQL status: SELECT 605 in 0.087 seconds
+[0m01:48:14.013809 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:48:14.018998 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:48:14.019672 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_environment"} */
+alter table "neondb"."public"."gold_station_hourly_environment" rename to "gold_station_hourly_environment__dbt_backup"
+[0m01:48:14.020277 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_coverage"} */
+alter table "neondb"."public"."gold_station_coverage" rename to "gold_station_coverage__dbt_backup"
+[0m01:48:14.095222 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.074 seconds
+[0m01:48:14.096473 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.075 seconds
+[0m01:48:14.101278 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:48:14.105514 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:48:14.106141 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_coverage"} */
+alter table "neondb"."public"."gold_station_coverage__dbt_tmp" rename to "gold_station_coverage"
+[0m01:48:14.106743 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_environment"} */
+alter table "neondb"."public"."gold_station_hourly_environment__dbt_tmp" rename to "gold_station_hourly_environment"
+[0m01:48:14.176046 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.068 seconds
+[0m01:48:14.177243 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.070 seconds
+[0m01:48:14.181842 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: COMMIT
+[0m01:48:14.184480 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: COMMIT
+[0m01:48:14.185094 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:48:14.185641 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:48:14.186164 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: COMMIT
+[0m01:48:14.186671 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: COMMIT
+[0m01:48:14.258866 [debug] [Thread-4 (]: SQL status: COMMIT in 0.071 seconds
+[0m01:48:14.260263 [debug] [Thread-3 (]: SQL status: COMMIT in 0.073 seconds
+[0m01:48:14.266475 [debug] [Thread-4 (]: Applying DROP to: "neondb"."public"."gold_station_coverage__dbt_backup"
+[0m01:48:14.270112 [debug] [Thread-3 (]: Applying DROP to: "neondb"."public"."gold_station_hourly_environment__dbt_backup"
+[0m01:48:14.271342 [debug] [Thread-4 (]: Using postgres connection "model.aqi_data_platform.gold_station_coverage"
+[0m01:48:14.272472 [debug] [Thread-3 (]: Using postgres connection "model.aqi_data_platform.gold_station_hourly_environment"
+[0m01:48:14.273036 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_coverage"} */
+drop table if exists "neondb"."public"."gold_station_coverage__dbt_backup" cascade
+[0m01:48:14.273640 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "model.aqi_data_platform.gold_station_hourly_environment"} */
+drop table if exists "neondb"."public"."gold_station_hourly_environment__dbt_backup" cascade
+[0m01:48:14.342075 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.068 seconds
+[0m01:48:14.342803 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.069 seconds
+[0m01:48:14.345009 [debug] [Thread-3 (]: On model.aqi_data_platform.gold_station_hourly_environment: Close
+[0m01:48:14.348474 [debug] [Thread-4 (]: On model.aqi_data_platform.gold_station_coverage: Close
+[0m01:48:14.349695 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10aeccdd0>]}
+[0m01:48:14.350355 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '23c0292a-a30c-49bd-a4e0-6d80cf5f7858', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b08e950>]}
+[0m01:48:14.351337 [info ] [Thread-3 (]: 5 of 5 OK created sql table model public.gold_station_hourly_environment ....... [[32mSELECT 12582[0m in 1.04s]
+[0m01:48:14.352161 [info ] [Thread-4 (]: 4 of 5 OK created sql table model public.gold_station_coverage ................. [[32mSELECT 605[0m in 1.04s]
+[0m01:48:14.352996 [debug] [Thread-3 (]: Finished running node model.aqi_data_platform.gold_station_hourly_environment
+[0m01:48:14.354461 [debug] [Thread-4 (]: Finished running node model.aqi_data_platform.gold_station_coverage
+[0m01:48:14.357135 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:14.357815 [debug] [MainThread]: On master: BEGIN
+[0m01:48:14.358322 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m01:48:14.915776 [debug] [MainThread]: SQL status: BEGIN in 0.557 seconds
+[0m01:48:14.917743 [debug] [MainThread]: On master: COMMIT
+[0m01:48:14.918868 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:14.919633 [debug] [MainThread]: On master: COMMIT
+[0m01:48:14.991559 [debug] [MainThread]: SQL status: COMMIT in 0.071 seconds
+[0m01:48:14.992991 [debug] [MainThread]: On master: Close
+[0m01:48:14.994270 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m01:48:14.995021 [debug] [MainThread]: Connection 'model.aqi_data_platform.gold_station_hourly_pm25' was properly closed.
+[0m01:48:14.995915 [debug] [MainThread]: Connection 'model.aqi_data_platform.gold_station_hourly_weather' was properly closed.
+[0m01:48:14.996605 [debug] [MainThread]: Connection 'model.aqi_data_platform.gold_station_hourly_environment' was properly closed.
+[0m01:48:14.997159 [debug] [MainThread]: Connection 'model.aqi_data_platform.gold_station_coverage' was properly closed.
+[0m01:48:14.997783 [info ] [MainThread]: 
+[0m01:48:14.998308 [info ] [MainThread]: Finished running 5 table models in 0 hours 0 minutes and 5.37 seconds (5.37s).
+[0m01:48:14.999879 [debug] [MainThread]: Command end result
+[0m01:48:15.030411 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/dhyan/aqi-data-platform/dbt/target/manifest.json
+[0m01:48:15.032090 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/dhyan/aqi-data-platform/dbt/target/semantic_manifest.json
+[0m01:48:15.037202 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/dhyan/aqi-data-platform/dbt/target/run_results.json
+[0m01:48:15.037539 [info ] [MainThread]: 
+[0m01:48:15.037926 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m01:48:15.038217 [info ] [MainThread]: 
+[0m01:48:15.038536 [info ] [MainThread]: Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=5
+[0m01:48:15.042344 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 5.8307395, "process_in_blocks": "0", "process_kernel_time": 0.323977, "process_mem_max_rss": "134086656", "process_out_blocks": "0", "process_user_time": 1.474452}
+[0m01:48:15.042815 [debug] [MainThread]: Command `dbt run` succeeded at 01:48:15.042747 after 5.83 seconds
+[0m01:48:15.043159 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1056a9a50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1054bd690>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1054bd590>]}
+[0m01:48:15.043497 [debug] [MainThread]: Flushing usage events
+[0m01:48:16.649347 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:48:17.872941 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104cef490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104cff2d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104d8af50>]}
+
+
+============================== 01:48:17.875627 | 889e554f-adad-4c9a-99d2-b53708bf5bce ==============================
+[0m01:48:17.875627 [info ] [MainThread]: Running with dbt=1.10.15
+[0m01:48:17.875971 [debug] [MainThread]: running dbt with arguments {'log_cache_events': 'False', 'log_format': 'default', 'static_parser': 'True', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'debug': 'False', 'write_json': 'True', 'empty': 'None', 'no_print': 'None', 'cache_selected_only': 'False', 'target_path': 'None', 'invocation_command': 'dbt test --profiles-dir .', 'use_colors': 'True', 'warn_error': 'None', 'profiles_dir': '.', 'introspect': 'True', 'log_path': '/Users/dhyan/aqi-data-platform/dbt/logs', 'printer_width': '80', 'send_anonymous_usage_stats': 'True', 'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'quiet': 'False', 'indirect_selection': 'eager'}
+[0m01:48:17.962730 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '889e554f-adad-4c9a-99d2-b53708bf5bce', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1053e1f50>]}
+[0m01:48:17.988925 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '889e554f-adad-4c9a-99d2-b53708bf5bce', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10218c9d0>]}
+[0m01:48:17.989624 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m01:48:18.055780 [debug] [MainThread]: checksum: 14a228079bd6df63ba81633f9a3cf44ecfaa31056ac397c602753ec895dbf885, vars: {}, profile: , target: , version: 1.10.15
+[0m01:48:18.130847 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m01:48:18.131145 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m01:48:18.134219 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.aqi_data_platform.staging
+[0m01:48:18.156656 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '889e554f-adad-4c9a-99d2-b53708bf5bce', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1053e1bd0>]}
+[0m01:48:18.205034 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/dhyan/aqi-data-platform/dbt/target/manifest.json
+[0m01:48:18.206283 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/dhyan/aqi-data-platform/dbt/target/semantic_manifest.json
+[0m01:48:18.225329 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '889e554f-adad-4c9a-99d2-b53708bf5bce', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106033e10>]}
+[0m01:48:18.225696 [info ] [MainThread]: Found 5 models, 12 data tests, 3 sources, 478 macros
+[0m01:48:18.225896 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '889e554f-adad-4c9a-99d2-b53708bf5bce', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105c53c50>]}
+[0m01:48:18.227260 [info ] [MainThread]: 
+[0m01:48:18.227502 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m01:48:18.227674 [info ] [MainThread]: 
+[0m01:48:18.227961 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m01:48:18.230088 [debug] [ThreadPool]: Acquiring new postgres connection 'list_neondb_public'
+[0m01:48:18.291866 [debug] [ThreadPool]: Using postgres connection "list_neondb_public"
+[0m01:48:18.292158 [debug] [ThreadPool]: On list_neondb_public: BEGIN
+[0m01:48:18.292326 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:48:18.875618 [debug] [ThreadPool]: SQL status: BEGIN in 0.583 seconds
+[0m01:48:18.877008 [debug] [ThreadPool]: Using postgres connection "list_neondb_public"
+[0m01:48:18.877802 [debug] [ThreadPool]: On list_neondb_public: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "list_neondb_public"} */
+select
+      'neondb' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'neondb' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'neondb' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+  
+[0m01:48:18.956860 [debug] [ThreadPool]: SQL status: SELECT 11 in 0.078 seconds
+[0m01:48:18.961315 [debug] [ThreadPool]: On list_neondb_public: ROLLBACK
+[0m01:48:19.030704 [debug] [ThreadPool]: On list_neondb_public: Close
+[0m01:48:19.042421 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:19.043128 [debug] [MainThread]: On master: BEGIN
+[0m01:48:19.043764 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m01:48:19.715560 [debug] [MainThread]: SQL status: BEGIN in 0.671 seconds
+[0m01:48:19.717509 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:19.718931 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m01:48:19.807083 [debug] [MainThread]: SQL status: SELECT 0 in 0.087 seconds
+[0m01:48:19.809698 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '889e554f-adad-4c9a-99d2-b53708bf5bce', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105c60410>]}
+[0m01:48:19.811091 [debug] [MainThread]: On master: ROLLBACK
+[0m01:48:19.897748 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:19.899392 [debug] [MainThread]: On master: BEGIN
+[0m01:48:20.065630 [debug] [MainThread]: SQL status: BEGIN in 0.165 seconds
+[0m01:48:20.067274 [debug] [MainThread]: On master: COMMIT
+[0m01:48:20.068323 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:20.068905 [debug] [MainThread]: On master: COMMIT
+[0m01:48:20.156073 [debug] [MainThread]: SQL status: COMMIT in 0.086 seconds
+[0m01:48:20.158179 [debug] [MainThread]: On master: Close
+[0m01:48:20.166483 [debug] [Thread-1 (]: Began running node test.aqi_data_platform.assert_non_negative_pm25
+[0m01:48:20.167372 [debug] [Thread-2 (]: Began running node test.aqi_data_platform.assert_unique_station_hour
+[0m01:48:20.168006 [debug] [Thread-3 (]: Began running node test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09
+[0m01:48:20.168585 [debug] [Thread-4 (]: Began running node test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba
+[0m01:48:20.169332 [info ] [Thread-1 (]: 1 of 12 START test assert_non_negative_pm25 .................................... [RUN]
+[0m01:48:20.170069 [info ] [Thread-2 (]: 2 of 12 START test assert_unique_station_hour .................................. [RUN]
+[0m01:48:20.170750 [info ] [Thread-3 (]: 3 of 12 START test not_null_gold_station_coverage_date ......................... [RUN]
+[0m01:48:20.171459 [info ] [Thread-4 (]: 4 of 12 START test not_null_gold_station_coverage_station_id ................... [RUN]
+[0m01:48:20.172241 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_neondb_public, now test.aqi_data_platform.assert_non_negative_pm25)
+[0m01:48:20.172953 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.aqi_data_platform.assert_unique_station_hour'
+[0m01:48:20.173782 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09'
+[0m01:48:20.174607 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba'
+[0m01:48:20.175203 [debug] [Thread-1 (]: Began compiling node test.aqi_data_platform.assert_non_negative_pm25
+[0m01:48:20.175741 [debug] [Thread-2 (]: Began compiling node test.aqi_data_platform.assert_unique_station_hour
+[0m01:48:20.176240 [debug] [Thread-3 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09
+[0m01:48:20.176816 [debug] [Thread-4 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba
+[0m01:48:20.185780 [debug] [Thread-1 (]: Writing injected SQL for node "test.aqi_data_platform.assert_non_negative_pm25"
+[0m01:48:20.188999 [debug] [Thread-2 (]: Writing injected SQL for node "test.aqi_data_platform.assert_unique_station_hour"
+[0m01:48:20.200451 [debug] [Thread-3 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"
+[0m01:48:20.203915 [debug] [Thread-4 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"
+[0m01:48:20.205048 [debug] [Thread-1 (]: Began executing node test.aqi_data_platform.assert_non_negative_pm25
+[0m01:48:20.205408 [debug] [Thread-4 (]: Began executing node test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba
+[0m01:48:20.205763 [debug] [Thread-2 (]: Began executing node test.aqi_data_platform.assert_unique_station_hour
+[0m01:48:20.212405 [debug] [Thread-3 (]: Began executing node test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09
+[0m01:48:20.219643 [debug] [Thread-1 (]: Writing runtime sql for node "test.aqi_data_platform.assert_non_negative_pm25"
+[0m01:48:20.222787 [debug] [Thread-4 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"
+[0m01:48:20.224658 [debug] [Thread-2 (]: Writing runtime sql for node "test.aqi_data_platform.assert_unique_station_hour"
+[0m01:48:20.226376 [debug] [Thread-3 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"
+[0m01:48:20.227357 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"
+[0m01:48:20.227650 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.assert_unique_station_hour"
+[0m01:48:20.227893 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.assert_non_negative_pm25"
+[0m01:48:20.228142 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba: BEGIN
+[0m01:48:20.228387 [debug] [Thread-2 (]: On test.aqi_data_platform.assert_unique_station_hour: BEGIN
+[0m01:48:20.228655 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"
+[0m01:48:20.228945 [debug] [Thread-1 (]: On test.aqi_data_platform.assert_non_negative_pm25: BEGIN
+[0m01:48:20.229206 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m01:48:20.229445 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m01:48:20.229683 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09: BEGIN
+[0m01:48:20.229905 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m01:48:20.230332 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m01:48:20.802260 [debug] [Thread-1 (]: SQL status: BEGIN in 0.572 seconds
+[0m01:48:20.804024 [debug] [Thread-4 (]: SQL status: BEGIN in 0.574 seconds
+[0m01:48:20.805143 [debug] [Thread-3 (]: SQL status: BEGIN in 0.575 seconds
+[0m01:48:20.806052 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.assert_non_negative_pm25"
+[0m01:48:20.806779 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"
+[0m01:48:20.807394 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"
+[0m01:48:20.808033 [debug] [Thread-1 (]: On test.aqi_data_platform.assert_non_negative_pm25: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.assert_non_negative_pm25"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  SELECT *
+FROM "neondb"."public"."gold_station_hourly_pm25"
+WHERE pm25_mean < 0
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:20.808697 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select station_id
+from "neondb"."public"."gold_station_coverage"
+where station_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:20.810224 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select date
+from "neondb"."public"."gold_station_coverage"
+where date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:20.886345 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.075 seconds
+[0m01:48:20.887031 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.076 seconds
+[0m01:48:20.887829 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.076 seconds
+[0m01:48:20.894343 [debug] [Thread-1 (]: On test.aqi_data_platform.assert_non_negative_pm25: ROLLBACK
+[0m01:48:20.896255 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba: ROLLBACK
+[0m01:48:20.898005 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09: ROLLBACK
+[0m01:48:20.964927 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba: Close
+[0m01:48:20.965850 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09: Close
+[0m01:48:20.966486 [debug] [Thread-1 (]: On test.aqi_data_platform.assert_non_negative_pm25: Close
+[0m01:48:20.968298 [info ] [Thread-3 (]: 3 of 12 PASS not_null_gold_station_coverage_date ............................... [[32mPASS[0m in 0.79s]
+[0m01:48:20.969338 [info ] [Thread-4 (]: 4 of 12 PASS not_null_gold_station_coverage_station_id ......................... [[32mPASS[0m in 0.79s]
+[0m01:48:20.970310 [info ] [Thread-1 (]: 1 of 12 PASS assert_non_negative_pm25 .......................................... [[32mPASS[0m in 0.80s]
+[0m01:48:20.971898 [debug] [Thread-3 (]: Finished running node test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09
+[0m01:48:20.972647 [debug] [Thread-4 (]: Finished running node test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba
+[0m01:48:20.973340 [debug] [Thread-1 (]: Finished running node test.aqi_data_platform.assert_non_negative_pm25
+[0m01:48:20.973991 [debug] [Thread-3 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d
+[0m01:48:20.974691 [debug] [Thread-4 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be
+[0m01:48:20.975439 [debug] [Thread-1 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7
+[0m01:48:20.976144 [info ] [Thread-3 (]: 5 of 12 START test not_null_gold_station_hourly_pm25_hour ...................... [RUN]
+[0m01:48:20.976787 [info ] [Thread-4 (]: 6 of 12 START test not_null_gold_station_hourly_pm25_pm25_mean ................. [RUN]
+[0m01:48:20.977381 [info ] [Thread-1 (]: 7 of 12 START test not_null_gold_station_hourly_pm25_station_id ................ [RUN]
+[0m01:48:20.978091 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_coverage_date.d53f12ea09, now test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d)
+[0m01:48:20.978692 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_coverage_station_id.2a4eea1aba, now test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be)
+[0m01:48:20.979261 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.assert_non_negative_pm25, now test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7)
+[0m01:48:20.979789 [debug] [Thread-3 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d
+[0m01:48:20.980299 [debug] [Thread-4 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be
+[0m01:48:20.980793 [debug] [Thread-1 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7
+[0m01:48:20.986478 [debug] [Thread-3 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"
+[0m01:48:20.991118 [debug] [Thread-4 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"
+[0m01:48:20.995013 [debug] [Thread-1 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"
+[0m01:48:20.995870 [debug] [Thread-3 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d
+[0m01:48:20.998749 [debug] [Thread-3 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"
+[0m01:48:20.999169 [debug] [Thread-4 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be
+[0m01:48:20.999600 [debug] [Thread-2 (]: SQL status: BEGIN in 0.770 seconds
+[0m01:48:20.999978 [debug] [Thread-1 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7
+[0m01:48:21.002642 [debug] [Thread-4 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"
+[0m01:48:21.003097 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.assert_unique_station_hour"
+[0m01:48:21.003461 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"
+[0m01:48:21.005602 [debug] [Thread-1 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"
+[0m01:48:21.006052 [debug] [Thread-2 (]: On test.aqi_data_platform.assert_unique_station_hour: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.assert_unique_station_hour"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  SELECT
+    station_id,
+    hour,
+    COUNT(*) AS row_count
+FROM "neondb"."public"."gold_station_hourly_pm25"
+GROUP BY
+    station_id,
+    hour
+HAVING COUNT(*) > 1
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:21.006525 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d: BEGIN
+[0m01:48:21.006989 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"
+[0m01:48:21.007415 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m01:48:21.007738 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"
+[0m01:48:21.008050 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be: BEGIN
+[0m01:48:21.008502 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7: BEGIN
+[0m01:48:21.008823 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m01:48:21.009129 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m01:48:21.102570 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.095 seconds
+[0m01:48:21.104788 [debug] [Thread-2 (]: On test.aqi_data_platform.assert_unique_station_hour: ROLLBACK
+[0m01:48:21.202349 [debug] [Thread-2 (]: On test.aqi_data_platform.assert_unique_station_hour: Close
+[0m01:48:21.205382 [info ] [Thread-2 (]: 2 of 12 PASS assert_unique_station_hour ........................................ [[32mPASS[0m in 1.03s]
+[0m01:48:21.206642 [debug] [Thread-2 (]: Finished running node test.aqi_data_platform.assert_unique_station_hour
+[0m01:48:21.207469 [debug] [Thread-2 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27
+[0m01:48:21.208323 [info ] [Thread-2 (]: 8 of 12 START test not_null_gold_station_hourly_weather_hour ................... [RUN]
+[0m01:48:21.209042 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.assert_unique_station_hour, now test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27)
+[0m01:48:21.209675 [debug] [Thread-2 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27
+[0m01:48:21.217117 [debug] [Thread-2 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"
+[0m01:48:21.219191 [debug] [Thread-2 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27
+[0m01:48:21.224910 [debug] [Thread-2 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"
+[0m01:48:21.225808 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"
+[0m01:48:21.226267 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27: BEGIN
+[0m01:48:21.226683 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m01:48:21.585184 [debug] [Thread-4 (]: SQL status: BEGIN in 0.576 seconds
+[0m01:48:21.586531 [debug] [Thread-3 (]: SQL status: BEGIN in 0.579 seconds
+[0m01:48:21.587529 [debug] [Thread-1 (]: SQL status: BEGIN in 0.578 seconds
+[0m01:48:21.588321 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"
+[0m01:48:21.589019 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"
+[0m01:48:21.589969 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"
+[0m01:48:21.591054 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select pm25_mean
+from "neondb"."public"."gold_station_hourly_pm25"
+where pm25_mean is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:21.591934 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select hour
+from "neondb"."public"."gold_station_hourly_pm25"
+where hour is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:21.592767 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select station_id
+from "neondb"."public"."gold_station_hourly_pm25"
+where station_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:21.661377 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.068 seconds
+[0m01:48:21.662521 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.069 seconds
+[0m01:48:21.663276 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.070 seconds
+[0m01:48:21.666661 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d: ROLLBACK
+[0m01:48:21.669007 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be: ROLLBACK
+[0m01:48:21.670789 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7: ROLLBACK
+[0m01:48:21.737292 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be: Close
+[0m01:48:21.738756 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7: Close
+[0m01:48:21.740005 [debug] [Thread-3 (]: On test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d: Close
+[0m01:48:21.742454 [info ] [Thread-1 (]: 7 of 12 PASS not_null_gold_station_hourly_pm25_station_id ...................... [[32mPASS[0m in 0.76s]
+[0m01:48:21.743494 [info ] [Thread-4 (]: 6 of 12 PASS not_null_gold_station_hourly_pm25_pm25_mean ....................... [[32mPASS[0m in 0.76s]
+[0m01:48:21.744372 [info ] [Thread-3 (]: 5 of 12 PASS not_null_gold_station_hourly_pm25_hour ............................ [[32mPASS[0m in 0.77s]
+[0m01:48:21.746375 [debug] [Thread-1 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7
+[0m01:48:21.747316 [debug] [Thread-4 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be
+[0m01:48:21.748021 [debug] [Thread-3 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d
+[0m01:48:21.748676 [debug] [Thread-1 (]: Began running node test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325
+[0m01:48:21.749480 [debug] [Thread-4 (]: Began running node test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef
+[0m01:48:21.750225 [debug] [Thread-3 (]: Began running node test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d
+[0m01:48:21.750888 [info ] [Thread-1 (]: 9 of 12 START test not_null_gold_station_hourly_weather_station_id ............. [RUN]
+[0m01:48:21.751505 [info ] [Thread-4 (]: 10 of 12 START test not_null_gold_station_metadata_station_id .................. [RUN]
+[0m01:48:21.752102 [info ] [Thread-3 (]: 11 of 12 START test relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_  [RUN]
+[0m01:48:21.752782 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_hourly_pm25_station_id.95817740e7, now test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325)
+[0m01:48:21.753367 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_hourly_pm25_pm25_mean.998ad9b9be, now test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef)
+[0m01:48:21.753946 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_hourly_pm25_hour.715d75108d, now test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d)
+[0m01:48:21.754499 [debug] [Thread-1 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325
+[0m01:48:21.755003 [debug] [Thread-4 (]: Began compiling node test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef
+[0m01:48:21.755489 [debug] [Thread-3 (]: Began compiling node test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d
+[0m01:48:21.761465 [debug] [Thread-1 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"
+[0m01:48:21.766283 [debug] [Thread-4 (]: Writing injected SQL for node "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"
+[0m01:48:21.774878 [debug] [Thread-3 (]: Writing injected SQL for node "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"
+[0m01:48:21.775974 [debug] [Thread-1 (]: Began executing node test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325
+[0m01:48:21.778688 [debug] [Thread-1 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"
+[0m01:48:21.779366 [debug] [Thread-3 (]: Began executing node test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d
+[0m01:48:21.779744 [debug] [Thread-4 (]: Began executing node test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef
+[0m01:48:21.782033 [debug] [Thread-3 (]: Writing runtime sql for node "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"
+[0m01:48:21.784249 [debug] [Thread-4 (]: Writing runtime sql for node "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"
+[0m01:48:21.784650 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"
+[0m01:48:21.785190 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325: BEGIN
+[0m01:48:21.785636 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"
+[0m01:48:21.785965 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m01:48:21.786296 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"
+[0m01:48:21.786637 [debug] [Thread-3 (]: On test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d: BEGIN
+[0m01:48:21.787087 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef: BEGIN
+[0m01:48:21.787428 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m01:48:21.787743 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m01:48:21.860413 [debug] [Thread-2 (]: SQL status: BEGIN in 0.634 seconds
+[0m01:48:21.861074 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"
+[0m01:48:21.861565 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select hour
+from "neondb"."public"."gold_station_hourly_weather"
+where hour is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:21.944045 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.082 seconds
+[0m01:48:21.948024 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27: ROLLBACK
+[0m01:48:22.039792 [debug] [Thread-2 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27: Close
+[0m01:48:22.043051 [info ] [Thread-2 (]: 8 of 12 PASS not_null_gold_station_hourly_weather_hour ......................... [[32mPASS[0m in 0.83s]
+[0m01:48:22.044466 [debug] [Thread-2 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27
+[0m01:48:22.045274 [debug] [Thread-2 (]: Began running node test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c
+[0m01:48:22.046195 [info ] [Thread-2 (]: 12 of 12 START test unique_gold_station_metadata_station_id .................... [RUN]
+[0m01:48:22.047049 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.aqi_data_platform.not_null_gold_station_hourly_weather_hour.8c1f289e27, now test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c)
+[0m01:48:22.048118 [debug] [Thread-2 (]: Began compiling node test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c
+[0m01:48:22.058983 [debug] [Thread-2 (]: Writing injected SQL for node "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"
+[0m01:48:22.061683 [debug] [Thread-2 (]: Began executing node test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c
+[0m01:48:22.066312 [debug] [Thread-2 (]: Writing runtime sql for node "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"
+[0m01:48:22.067968 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"
+[0m01:48:22.069251 [debug] [Thread-2 (]: On test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c: BEGIN
+[0m01:48:22.070606 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m01:48:22.340016 [debug] [Thread-4 (]: SQL status: BEGIN in 0.552 seconds
+[0m01:48:22.341430 [debug] [Thread-4 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"
+[0m01:48:22.342084 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select station_id
+from "neondb"."public"."gold_station_metadata"
+where station_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:22.414503 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.071 seconds
+[0m01:48:22.417233 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef: ROLLBACK
+[0m01:48:22.443141 [debug] [Thread-1 (]: SQL status: BEGIN in 0.657 seconds
+[0m01:48:22.444186 [debug] [Thread-3 (]: SQL status: BEGIN in 0.657 seconds
+[0m01:48:22.445252 [debug] [Thread-1 (]: Using postgres connection "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"
+[0m01:48:22.446125 [debug] [Thread-3 (]: Using postgres connection "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"
+[0m01:48:22.447563 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select station_id
+from "neondb"."public"."gold_station_hourly_weather"
+where station_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:22.448784 [debug] [Thread-3 (]: On test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select station_id as from_field
+    from "neondb"."public"."gold_station_hourly_pm25"
+    where station_id is not null
+),
+
+parent as (
+    select station_id as to_field
+    from "neondb"."public"."gold_station_metadata"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:22.485359 [debug] [Thread-4 (]: On test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef: Close
+[0m01:48:22.488128 [info ] [Thread-4 (]: 10 of 12 PASS not_null_gold_station_metadata_station_id ........................ [[32mPASS[0m in 0.73s]
+[0m01:48:22.489266 [debug] [Thread-4 (]: Finished running node test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef
+[0m01:48:22.529856 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.080 seconds
+[0m01:48:22.530555 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.081 seconds
+[0m01:48:22.532594 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325: ROLLBACK
+[0m01:48:22.534337 [debug] [Thread-3 (]: On test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d: ROLLBACK
+[0m01:48:22.614443 [debug] [Thread-3 (]: On test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d: Close
+[0m01:48:22.615849 [debug] [Thread-1 (]: On test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325: Close
+[0m01:48:22.618389 [info ] [Thread-3 (]: 11 of 12 PASS relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_  [[32mPASS[0m in 0.86s]
+[0m01:48:22.619420 [info ] [Thread-1 (]: 9 of 12 PASS not_null_gold_station_hourly_weather_station_id ................... [[32mPASS[0m in 0.87s]
+[0m01:48:22.620743 [debug] [Thread-3 (]: Finished running node test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d
+[0m01:48:22.621634 [debug] [Thread-1 (]: Finished running node test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325
+[0m01:48:22.749163 [debug] [Thread-2 (]: SQL status: BEGIN in 0.678 seconds
+[0m01:48:22.751117 [debug] [Thread-2 (]: Using postgres connection "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"
+[0m01:48:22.752376 [debug] [Thread-2 (]: On test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c: /* {"app": "dbt", "dbt_version": "1.10.15", "profile_name": "aqi_data_platform", "target_name": "dev", "node_id": "test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    station_id as unique_field,
+    count(*) as n_records
+
+from "neondb"."public"."gold_station_metadata"
+where station_id is not null
+group by station_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m01:48:22.851797 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.098 seconds
+[0m01:48:22.856305 [debug] [Thread-2 (]: On test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c: ROLLBACK
+[0m01:48:22.934566 [debug] [Thread-2 (]: On test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c: Close
+[0m01:48:22.936500 [info ] [Thread-2 (]: 12 of 12 PASS unique_gold_station_metadata_station_id .......................... [[32mPASS[0m in 0.89s]
+[0m01:48:22.937833 [debug] [Thread-2 (]: Finished running node test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c
+[0m01:48:22.940388 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:22.941174 [debug] [MainThread]: On master: BEGIN
+[0m01:48:22.941893 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m01:48:23.610757 [debug] [MainThread]: SQL status: BEGIN in 0.669 seconds
+[0m01:48:23.612482 [debug] [MainThread]: On master: COMMIT
+[0m01:48:23.613268 [debug] [MainThread]: Using postgres connection "master"
+[0m01:48:23.613997 [debug] [MainThread]: On master: COMMIT
+[0m01:48:23.692740 [debug] [MainThread]: SQL status: COMMIT in 0.078 seconds
+[0m01:48:23.693350 [debug] [MainThread]: On master: Close
+[0m01:48:23.694105 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m01:48:23.694388 [debug] [MainThread]: Connection 'test.aqi_data_platform.not_null_gold_station_hourly_weather_station_id.a1c794d325' was properly closed.
+[0m01:48:23.694588 [debug] [MainThread]: Connection 'test.aqi_data_platform.unique_gold_station_metadata_station_id.cb1ba6544c' was properly closed.
+[0m01:48:23.694779 [debug] [MainThread]: Connection 'test.aqi_data_platform.relationships_gold_station_hourly_pm25_station_id__station_id__ref_gold_station_metadata_.8fd22df46d' was properly closed.
+[0m01:48:23.694977 [debug] [MainThread]: Connection 'test.aqi_data_platform.not_null_gold_station_metadata_station_id.f5f0ae17ef' was properly closed.
+[0m01:48:23.695240 [info ] [MainThread]: 
+[0m01:48:23.695480 [info ] [MainThread]: Finished running 12 data tests in 0 hours 0 minutes and 5.47 seconds (5.47s).
+[0m01:48:23.696580 [debug] [MainThread]: Command end result
+[0m01:48:23.714315 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/dhyan/aqi-data-platform/dbt/target/manifest.json
+[0m01:48:23.716401 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/dhyan/aqi-data-platform/dbt/target/semantic_manifest.json
+[0m01:48:23.723805 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/dhyan/aqi-data-platform/dbt/target/run_results.json
+[0m01:48:23.724272 [info ] [MainThread]: 
+[0m01:48:23.724517 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m01:48:23.724695 [info ] [MainThread]: 
+[0m01:48:23.724874 [info ] [MainThread]: Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
+[0m01:48:23.727698 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 5.891103, "process_in_blocks": "0", "process_kernel_time": 0.282269, "process_mem_max_rss": "135544832", "process_out_blocks": "0", "process_user_time": 1.524533}
+[0m01:48:23.728154 [debug] [MainThread]: Command `dbt test` succeeded at 01:48:23.728094 after 5.89 seconds
+[0m01:48:23.728412 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104d8a890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104d8abd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1009bdb90>]}
+[0m01:48:23.728666 [debug] [MainThread]: Flushing usage events
+[0m01:48:24.946609 [debug] [MainThread]: An error was encountered while trying to flush usage events

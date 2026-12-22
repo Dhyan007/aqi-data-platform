@@ -2,7 +2,7 @@
   
     
 
-  create  table "aqi_metadata"."public"."gold_station_metadata__dbt_tmp"
+  create  table "neondb"."public"."gold_station_metadata__dbt_tmp"
   
   
     as
@@ -18,6 +18,6 @@ SELECT
     latitude,
     longitude,
     is_monitor
-FROM "aqi_metadata"."public"."locations"
+FROM "neondb"."public"."locations"
   );
   

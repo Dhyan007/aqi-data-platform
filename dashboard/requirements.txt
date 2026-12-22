@@ -1,0 +1,5 @@
+pandas
+psycopg[binary]
+python-dotenv
+PyYAML
+streamlit

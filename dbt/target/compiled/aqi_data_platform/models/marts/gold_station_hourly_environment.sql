@@ -17,8 +17,8 @@ SELECT
     weather.precipitation,
     weather.surface_pressure
 
-FROM "aqi_metadata"."public"."gold_station_hourly_pm25" AS pm
+FROM "neondb"."public"."gold_station_hourly_pm25" AS pm
 
-LEFT JOIN "aqi_metadata"."public"."gold_station_hourly_weather" AS weather
+LEFT JOIN "neondb"."public"."gold_station_hourly_weather" AS weather
     ON pm.station_id = weather.station_id
    AND pm.hour = weather.hour

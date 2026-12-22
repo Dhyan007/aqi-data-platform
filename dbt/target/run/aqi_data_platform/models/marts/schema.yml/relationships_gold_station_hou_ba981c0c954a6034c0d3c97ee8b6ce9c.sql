@@ -13,13 +13,13 @@
 
 with child as (
     select station_id as from_field
-    from "aqi_metadata"."public"."gold_station_hourly_pm25"
+    from "neondb"."public"."gold_station_hourly_pm25"
     where station_id is not null
 ),
 
 parent as (
     select station_id as to_field
-    from "aqi_metadata"."public"."gold_station_metadata"
+    from "neondb"."public"."gold_station_metadata"
 )
 
 select

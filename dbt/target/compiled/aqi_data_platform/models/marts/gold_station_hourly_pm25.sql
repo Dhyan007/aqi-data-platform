@@ -8,7 +8,7 @@ SELECT
     MAX(value) AS pm25_max,
     COUNT(*) AS measurement_count,
     FALSE AS missing_flag
-FROM "aqi_metadata"."public"."silver_air_quality_measurements"
+FROM "neondb"."public"."silver_air_quality_measurements"
 WHERE quality_flag = 'valid'
   AND LOWER(pollutant) = 'pm25'
   AND observed_at <= CURRENT_TIMESTAMP

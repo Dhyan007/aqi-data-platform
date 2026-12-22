@@ -1,10 +1,27 @@
 
+import os
 import sys
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 import yaml
+
+# Bridge Streamlit Cloud Secrets into environment variables before importing DB config
+try:
+    for _key in (
+        "DATABASE_URL",
+        "POSTGRES_HOST",
+        "POSTGRES_PORT",
+        "POSTGRES_DB",
+        "POSTGRES_USER",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_SSLMODE",
+    ):
+        if _key in st.secrets and _key not in os.environ:
+            os.environ[_key] = str(st.secrets[_key])
+except Exception:  # noqa: BLE001, S110
+    pass
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 

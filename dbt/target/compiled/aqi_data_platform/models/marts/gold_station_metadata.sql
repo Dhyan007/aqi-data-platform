@@ -8,4 +8,4 @@ SELECT
     latitude,
     longitude,
     is_monitor
-FROM "aqi_metadata"."public"."locations"
+FROM "neondb"."public"."locations"

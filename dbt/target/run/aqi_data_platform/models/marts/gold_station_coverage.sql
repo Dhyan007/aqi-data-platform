@@ -2,7 +2,7 @@
   
     
 
-  create  table "aqi_metadata"."public"."gold_station_coverage__dbt_tmp"
+  create  table "neondb"."public"."gold_station_coverage__dbt_tmp"
   
   
     as
@@ -21,7 +21,7 @@ SELECT
         2
     ) AS coverage_percentage
 
-FROM "aqi_metadata"."public"."gold_station_hourly_pm25"
+FROM "neondb"."public"."gold_station_hourly_pm25"
 
 GROUP BY
     station_id,
