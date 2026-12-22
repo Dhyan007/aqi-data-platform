@@ -1,11 +1,11 @@
 {
     "model_name": "aqi-pm25-forecaster",
-    "run_id": "b3543c2ba38447a0bdb04a61e50e406d",
+    "run_id": "adcdd14f2aa547edadc613e9c1b18866",
     "model_type": "lightgbm",
-    "test_mae": 28.604832322418304,
-    "test_rmse": 45.900055605805605,
+    "test_mae": 26.77471490254537,
+    "test_rmse": 42.97956430394058,
     "baseline_mae": 35.223,
     "baseline_rmse": 65.4559,
     "feature_version": "v1",
-    "promoted_at": "2026-12-21T18:21:29.434504+00:00"
+    "promoted_at": "2026-12-21T21:51:34.149863+00:00"
 }

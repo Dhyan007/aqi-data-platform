@@ -12,6 +12,9 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+import lightgbm as lgb
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from config.logging import setup_logging
 
@@ -27,22 +30,9 @@ EXPERIMENT_NAME = "aqi-pm25-forecasting"
 FEATURE_VERSION = "v1"
 
 # Features available from past observations and forecast calendar.
-FEATURE_COLUMNS = [
-    "horizon",
-    "pm25_lag_1",
-    "pm25_lag_3",
-    "pm25_lag_6",
-    "pm25_lag_24",
-    "pm25_lag_168",
-    "pm25_rolling_mean_6h",
-    "pm25_rolling_mean_24h",
-    "pm25_rolling_std_24h",
-    "pm25_rolling_mean_7d",
-    "hour_of_day",
-    "day_of_week",
-    "month",
-    "is_weekend",
-]
+from ml.features.build_features import FEATURE_COLUMNS
+
+FEATURE_VERSION = "v2"
 
 HORIZONS = [1, 6, 12, 24]
 
@@ -77,7 +67,7 @@ def load_data():
     )
 
     df = df.dropna(subset=["target_pm25"]).copy()
-
+    df["station_id"] = df["station_id"].astype("category")
     return df
 
 def split_data(df):
@@ -127,7 +117,7 @@ def evaluate_model(model, df, split_name):
     X = df[FEATURE_COLUMNS]
     y = df["target_pm25"]
 
-    predictions = model.predict(X)
+    predictions = np.clip(model.predict(X), 0, None)
 
     mae, rmse = calculate_metrics(y, predictions)
 
@@ -234,9 +224,16 @@ def log_run(
 
 
 def train_ridge(train, validation, test):
+    numeric_cols = [c for c in FEATURE_COLUMNS if c != "station_id"]
+    preprocessor = ColumnTransformer([
+        ("cat", OneHotEncoder(handle_unknown="ignore"), ["station_id"]),
+        ("num", Pipeline([
+            ("imputer", SimpleImputer(strategy="median")),
+            ("scaler", StandardScaler()),
+        ]), numeric_cols),
+    ])
     model = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("scaler", StandardScaler()),
+        ("prep", preprocessor),
         ("regressor", Ridge(alpha=1.0)),
     ])
 
@@ -259,10 +256,12 @@ def train_ridge(train, validation, test):
 
 def train_lightgbm(train, validation, test):
     model = LGBMRegressor(
-        n_estimators=500,
-        learning_rate=0.05,
-        max_depth=-1,
+        objective="mae",
+        n_estimators=1500,
+        learning_rate=0.03,
         num_leaves=31,
+        colsample_bytree=0.8,
+        subsample=0.8,
         random_state=42,
         verbosity=-1,
         n_jobs=-1,
@@ -271,6 +270,8 @@ def train_lightgbm(train, validation, test):
     model.fit(
         train[FEATURE_COLUMNS],
         train["target_pm25"],
+        eval_set=[(validation[FEATURE_COLUMNS], validation["target_pm25"])],
+        callbacks=[lgb.early_stopping(50, verbose=False)],
     )
 
     log_run(
@@ -279,10 +280,11 @@ def train_lightgbm(train, validation, test):
         train=train,
         validation=validation,
         test=test,
-        n_estimators=500,
-        learning_rate=0.05,
+        n_estimators=model.best_iteration_,
+        learning_rate=0.03,
         artifact_type="lightgbm",
     )
+
 
 
 def main():

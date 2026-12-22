@@ -11,7 +11,40 @@ from ingestion.database import get_connection
 # --------------------------------------------------
 # Configuration
 # --------------------------------------------------
-
+FEATURE_COLUMNS = [
+    "station_id",
+    "latitude",
+    "longitude",
+    "horizon",
+    "pm25_current",
+    "pm25_lag_1",
+    "pm25_lag_3",
+    "pm25_lag_6",
+    "pm25_lag_24",
+    "pm25_lag_168",
+    "pm25_rolling_mean_6h",
+    "pm25_rolling_mean_24h",
+    "pm25_rolling_std_24h",
+    "pm25_rolling_mean_7d",
+    "pm25_diff_1_3",
+    "pm25_diff_1_6",
+    "pm25_diff_1_24",
+    "pm25_ratio_24h",
+    "hour_of_day",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "temperature",
+    "relative_humidity",
+    "wind_speed",
+    "wind_direction",
+    "wind_u",
+    "wind_v",
+    "precipitation",
+    "surface_pressure",
+]
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 OUTPUT_PATH = (
@@ -55,9 +88,11 @@ def load_gold_data() -> pd.DataFrame:
     """
 
     query = f"""
-        SELECT *
-        FROM {SOURCE_TABLE}
-        ORDER BY station_id, hour;
+        SELECT e.*, m.latitude, m.longitude
+        FROM {SOURCE_TABLE} AS e
+        LEFT JOIN gold_station_metadata AS m
+        ON e.station_id = m.station_id
+        ORDER BY e.station_id, e.hour;
     """
 
     with get_connection() as conn, conn.cursor() as cursor:
@@ -178,6 +213,8 @@ def reindex_station(
     station_id = int(
         station_df["station_id"].iloc[0]
     )
+    lat = float(station_df["latitude"].dropna().iloc[0])
+    lon = float(station_df["longitude"].dropna().iloc[0])
 
     station_df = station_df.copy()
 
@@ -194,6 +231,8 @@ def reindex_station(
     station_df = station_df.reindex(full_index)
 
     station_df["station_id"] = station_id
+    station_df["latitude"] = lat
+    station_df["longitude"] = lon
 
     return station_df
 
@@ -227,6 +266,12 @@ def build_origin_features(
     df["pm25_lag_6"] = pm25.shift(6).fillna(df["pm25_rolling_mean_6h"])
     df["pm25_lag_24"] = pm25.shift(24).fillna(df["pm25_rolling_mean_24h"])
     df["pm25_lag_168"] = pm25.shift(168).fillna(df["pm25_rolling_mean_7d"])
+
+    df["pm25_current"] = pm25.fillna(past_mean)
+    df["pm25_diff_1_3"] = df["pm25_current"] - df["pm25_lag_3"]
+    df["pm25_diff_1_6"] = df["pm25_current"] - df["pm25_lag_6"]
+    df["pm25_diff_1_24"] = df["pm25_current"] - df["pm25_lag_24"]
+    df["pm25_ratio_24h"] = df["pm25_current"] / (df["pm25_rolling_mean_24h"] + 1.0)
     return df
 
 
@@ -261,13 +306,16 @@ def expand_forecast_horizons(
 
     # Keep origin-time features separate from future labels.
     origin_feature_columns = [
-        f"pm25_lag_{lag}"
-        for lag in LAG_HOURS
-    ] + [
+        "pm25_current",
+        *[f"pm25_lag_{lag}" for lag in LAG_HOURS],
         "pm25_rolling_mean_6h",
         "pm25_rolling_mean_24h",
         "pm25_rolling_std_24h",
         "pm25_rolling_mean_7d",
+        "pm25_diff_1_3",
+        "pm25_diff_1_6",
+        "pm25_diff_1_24",
+        "pm25_ratio_24h",
     ]
 
     base = origin_df[origin_feature_columns].copy()
@@ -275,6 +323,8 @@ def expand_forecast_horizons(
     base["station_id"] = int(
         origin_df["station_id"].iloc[0]
     )
+    base["latitude"] = float(origin_df["latitude"].iloc[0])
+    base["longitude"] = float(origin_df["longitude"].iloc[0])
 
     base["forecast_origin"] = origin_times
 
@@ -286,7 +336,7 @@ def expand_forecast_horizons(
             origin_times
             + pd.Timedelta(hours=horizon)
         )
-
+        
         # Future PM2.5 is used only as the training label.
         target_pm25 = pm25_lookup.reindex(
             target_times
@@ -310,13 +360,20 @@ def expand_forecast_horizons(
         frame["is_weekend"] = (
             target_times.dayofweek >= 5
         ).astype("int8")
-
+            
         # Target-time weather features.
         for column in weather_lookup.columns:
             frame[column] = target_weather[column].to_numpy()
 
-        horizon_frames.append(frame)
+        frame["hour_sin"] = np.sin(2 * np.pi * frame["hour_of_day"] / 24.0)
+        frame["hour_cos"] = np.cos(2 * np.pi * frame["hour_of_day"] / 24.0)
 
+        wind_rad = np.deg2rad(frame["wind_direction"])
+        frame["wind_u"] = frame["wind_speed"] * np.cos(wind_rad)
+        frame["wind_v"] = frame["wind_speed"] * np.sin(wind_rad)
+
+        horizon_frames.append(frame)
+        
     result = pd.concat(
         horizon_frames,
         ignore_index=True,
